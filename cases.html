@@ -177,10 +177,13 @@ function qblocks(c){
   +'<div class="qmeta">'+esc(x.doc)+' · القسم '+esc(x.section)+(x.status?' · وسم الملف: '+esc(x.status):'')+'</div></div>').join('');
 }
 function plain(c){return '<div class="qblock" style="border-right-color:#2ecc8f"><div class="qlab"><span>ببساطة: الحالة دي بتختبر إيه وليه مهمة</span></div><div class="qtext" style="font-size:15px">'+esc(c.plain)+'</div></div>'}
-function head(c){return '<div class="casehead">'+(c.img?'<img class="thumb" src="'+c.img+'" alt="'+esc(c.title)+'" onclick="lb(this.src)">':'')+'<div style="flex:1;min-width:240px">'<b>'+esc(c.title)+'</b><span class="chip '+ocls(c.outcome)+'">'+OC[c.outcome]+'</span>'
- +'<span class="chip na">شدة: '+c.sev+'</span><span class="chip out">'+esc(c.module)+'</span>'
- +'<a class="caselink" href="case-'+c.id+'.html">صفحة الحالة ←</a></div></div>'
- +'<div class="refs">BRD: <b>'+c.traceBRD.join(' · ')+'</b> · User Stories: <b>'+c.traceUS.join(' · ')+'</b> · الأدوار: '+c.roles.join(' · ')+'</div>'}
+function head(c){
+ return '<div class="casehead">'+(c.img?'<img class="thumb" src="'+c.img+'" alt="'+esc(c.title)+'" onclick="lb(this.src)">':'')
+  +'<div style="flex:1;min-width:240px"><div class="chead"><span class="mono">'+c.id+'</span><b>'+esc(c.title)+'</b>'
+  +'<span class="chip '+ocls(c.outcome)+'">'+OC[c.outcome]+'</span><span class="chip na">شدة: '+c.sev+'</span>'
+  +'<span class="chip out">'+esc(c.module)+'</span><a class="caselink" href="case-'+c.id+'.html">صفحة الحالة ←</a></div>'
+  +'<div class="refs">BRD: <b>'+c.traceBRD.join(' · ')+'</b> · User Stories: <b>'+c.traceUS.join(' · ')+'</b> · الأدوار: '+c.roles.join(' · ')+'</div></div></div>';
+}
 function full(c){
  return '<div class="card" id="item-'+c.id+'">'+head(c)+plain(c)+qblocks(c)+nh(c)
  +'<div class="lbl">الشروط المسبقة</div><div class="q">'+esc(c.pre)+'</div>'
