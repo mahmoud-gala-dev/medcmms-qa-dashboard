@@ -61,7 +61,7 @@
     });
   }
   function mountIndicator() {
-    var bar = document.querySelector('.aitools');
+    var bar = document.querySelector('.aitools') || document.querySelector('.aiblock .ailab');
     if (!bar || document.getElementById('sync-state')) return;
     var chip = document.createElement('span');
     chip.id = 'sync-state'; chip.className = 'chip'; chip.textContent = queue().length ? 'مش متزامن — بيعيد المحاولة' : 'تمت المزامنة';

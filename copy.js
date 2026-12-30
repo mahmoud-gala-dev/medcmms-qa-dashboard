@@ -369,7 +369,7 @@
 
 /* ---- notes -> Supabase sync (insert-only from the page) ---- */
 (function () {
-  if (!document.querySelector('.aitools')) return;
+  if (!document.querySelector('.aitools, .notehost, .aiblock')) return;
   if (document.querySelector('script[src="sync.js"]')) return;
   var sc = document.createElement('script');
   sc.src = 'sync.js'; sc.async = true;
