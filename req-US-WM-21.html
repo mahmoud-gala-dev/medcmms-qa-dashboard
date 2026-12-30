@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US-WM-21 — MED CMMS QA</title><link rel="stylesheet" href="site.css"></head><body><div class="wrap">
+<header class="hero"><h1><span class="mono">US-WM-21</span> <span class="chip part">مشتق: جزئي</span></h1>
+<div class="sub">User Stories v0.3 · تعديل طلب القطع وإلغاؤه · أوامر الشغل · US</div>
+<nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html">القرارات</a><a href="cases.html">٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="gaps.html">الفجوات</a></nav></header>
+<section>
+<div class="qblock"><div class="qlab"><span>نص البند من الملف</span>
+<button class="fbtn" onclick="cp(this)">نسخ</button></div>
+<div class="qtext" data-full="**كـ** ENG أو SUP أو FA **أريد** تعديل الطلب أو إلغاءه قبل الموافقة **حتى** لا تُحجز قطع بلا حاجة.
+&gt; Must · FR-WM-43..44، FR-WM-50، FR-INV-043 · `معتمد`، والتكلفة `قرار` · ✔ Q-47
+
+- **AC-WM-21.1 Positive —** **When** ألغي طلباً Submitted **Then** يتحرر حجزه فقط، ويبقى مسجلاً كـ Cancelled.
+- **AC-WM-21.2 Positive —** **When** أزيد كمية بند **Then** يُعاد التحقق من المتاح ويُعدل الحجز.
+- **AC-WM-21.3 Negative —** **Given** طلب Approved **Then** يظهر للقراءة فقط في الأمر.
+- **AC-WM-21.4 Positive —** **Then** يعرض الملخص الرقم والتاريخ والطالب وعدد البنود وإجمالي الكمية والحالة.
+- **AC-WM-21.5 Positive —** **Given** قطع مصروفة على الأمر **When** أفتح تفاصيل الطلب **Then** تظهر تكلفتها للقراءة فقط.">**كـ** ENG أو SUP أو FA **أريد** تعديل الطلب أو إلغاءه قبل الموافقة **حتى** لا تُحجز قطع بلا حاجة.
+&gt; Must · FR-WM-43..44، FR-WM-50، FR-INV-043 · `معتمد`، والتكلفة `قرار` · ✔ Q-47
+
+- **AC-WM-21.1 Positive —** **When** ألغي طلباً Submitted **Then** يتحرر حجزه فقط، ويبقى مسجلاً كـ Cancelled.
+- **AC-WM-21.2 Positive —** **When** أزيد كمية بند **Then** يُعاد التحقق من المتاح ويُعدل الحجز.
+- **AC-WM-21.3 Negative —** **Given** طلب Approved **Then** يظهر للقراءة فقط في الأمر.
+- **AC-WM-21.4 Positive —** **Then** يعرض الملخص الرقم والتاريخ والطالب وعدد البنود وإجمالي الكمية والحالة.
+- **AC-WM-21.5 Positive —** **Given** قطع مصروفة على الأمر **When** أفتح تفاصيل الطلب **Then** تظهر تكلفتها للقراءة فقط.</div>
+<div class="qsrc">User Stories v0.3 · القسم تعديل طلب القطع وإلغاؤه · وسم الملف: —</div></div>
+
+<div class="grp"><h3>القرار: مشتق: جزئي</h3><p class="q">مشتق من متطلب أكبر، والجزء الظاهر منه ناقص.</p></div>
+
+<div class="kpis"><div class="kpi"><div class="l">النوع</div><div class="n" style="font-size:15px">US</div></div><div class="kpi"><div class="l">الموديول</div><div class="n" style="font-size:15px">أوامر الشغل</div></div><div class="kpi"><div class="l">الأولوية</div><div class="n" style="font-size:15px">متوسط</div></div><div class="kpi"><div class="l">الأدوار</div><div class="n" style="font-size:15px">ENG · FA · PU · SUP</div></div><div class="kpi"><div class="l">الملف</div><div class="n" style="font-size:15px">User Stories v0.3</div></div><div class="kpi"><div class="l">القسم</div><div class="n" style="font-size:15px">تعديل طلب القطع وإلغاؤه</div></div><div class="kpi"><div class="l">وسم الملف</div><div class="n" style="font-size:15px">—</div></div><div class="kpi"><div class="l">ملفات الكود</div><div class="n" style="font-size:15px">مفيش ملف بيشير ليه</div></div></div>
+
+
+
+<div class="grp"><h3>حالات الاختبار المرتبطة</h3><p class="q">مفيش حالة اختبار مربوطة بالبند ده.</p></div>
+
+<div class="grp"><h3>بروميت الإصلاح</h3><p class="q">مفيش بروميت للبند ده لأنه مش في قائمة المفقود/الجزئي. لو عايز بروميت مراجعة، استخدم <a href="fix-prompts.html">صفحة البروميتات</a>.</p></div>
+
+<div class="notehost" data-id="US-WM-21" data-always="1"></div>
+
+<div class="onenav"><a class="fbtn" href="req-US-WM-20.html">‹ السابق</a><span class="pos">US-WM-21 — 401 من 452</span><a class="fbtn" href="req-US-WM-22.html">التالي ›</a><a class="fbtn" href="requirements.html">كل البنود</a></div>
+</section></div>
+<script src="notes.js"></script>
+<script>window.PROMPTS={"US-WM-21": ""};window.PROMPT_OF=function(id){return window.PROMPTS[id]||''};
+document.addEventListener('DOMContentLoaded',function(){try{mountNotes(document);refreshCounts();}catch(err){}});</script>
+<script src="copy.js"></script>
+</body></html>
