@@ -233,3 +233,91 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* ---- Fonts: Alexandria (headings) + Tajawal (body) ---- */
+(function () {
+  if (document.getElementById('gf-fonts')) return;
+  var l = document.createElement('link');
+  l.id = 'gf-fonts'; l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap';
+  document.head.appendChild(l);
+  var st = document.createElement('style');
+  st.id = 'gf-style';
+  st.textContent =
+    'body,.wrap,.sub,.q,.note,.lbl,.kpi .l,button,.fbtn,input,select,textarea{font-family:"Tajawal","Cairo",system-ui,sans-serif !important}' +
+    'h1,h2,h3,h4,h5,.hero h1,.kpi .n,.chip,.qlab span,.tabs a,.rhead,.casehead .t{font-family:"Alexandria","Tajawal",system-ui,sans-serif !important}' +
+    'h1,h2,h3{line-height:1.55;letter-spacing:0}' +
+    'h1{font-weight:800}h2,h3{font-weight:700}' +
+    '.mono,code,pre,.qtext[style*="monospace"]{font-family:ui-monospace,SFMono-Regular,Menlo,monospace !important}' +
+    'body{font-size:15.5px;line-height:1.85}';
+  document.head.appendChild(st);
+})();
+
+/* ---- Plain-Arabic verdict reasons + "no fix prompt" explanation ---- */
+(function () {
+  var REASON = {
+    'منفّذ': 'الوظيفة موجودة في الكود وشغالة، وشوفناها بنفسنا على الموقع.',
+    'مشتق: منفّذ': 'الوظيفة موجودة في الكود وشغالة، وشوفناها بنفسنا على الموقع.',
+    'جزئي': 'فيه جزء متعمل، بس لسه ناقص حاجة تمنعه يبقى مكتمل — الفجوة مكتوبة تحت.',
+    'مشتق: جزئي': 'فيه جزء متعمل، بس لسه ناقص حاجة تمنعه يبقى مكتمل — الفجوة مكتوبة تحت.',
+    'مفقود': 'مفيش أي أثر للبند ده في الكود ولا على الموقع.',
+    'مشتق: مفقود': 'مفيش أي أثر للبند ده في الكود ولا على الموقع.',
+    'مرجّح': 'مفيش دليل واضح إنه متعمل، بس فيه كود قريب منه ممكن يغطيه — محتاج تأكيد من الفريق.',
+    'غير مُقيَّم': 'ده قاعدة عمل من الملف، مش شاشة ولا وظيفة. محتاج مراجعة بشرية أو اختبار سلوكي، ومش عيب مؤكد في الكود.',
+    'مرحلة 2': 'البند ده من المرحلة الثانية، مش مطلوب في النسخة الحالية.',
+    'ملغى': 'البند ده ملغى في نسخة الملف الحالية.'
+  };
+  var NOPROMPT = {
+    'منفّذ': 'البند ده متعمل في الكود، فمفيش حاجة تتصلّح — عشان كده مفيش له بروميت. البروميتات بتتكتب للمفقود والجزئي بس.',
+    'مشتق: منفّذ': 'البند ده متعمل في الكود، فمفيش حاجة تتصلّح — عشان كده مفيش له بروميت. البروميتات بتتكتب للمفقود والجزئي بس.',
+    'مرجّح': 'مفيش دليل مباشر إن البند ده متعمل، فمحتاج تأكيد من الفريق الأول. لو طلع ناقص، يتكتب له بروميت وقتها.',
+    'غير مُقيَّم': 'البند ده قاعدة عمل من الملف، مش شاشة ولا وظيفة: محتاج مراجعة بشرية أو اختبار سلوكي، ومش عيب مؤكد في الكود — عشان كده مفيش له بروميت إصلاح. البروميتات بتتكتب للمفقود والجزئي بس.',
+    'مرحلة 2': 'البند ده من المرحلة الثانية، مش مطلوب في النسخة الحالية — فمفيش له بروميت.',
+    'ملغى': 'البند ده ملغى في نسخة الملف الحالية — فمفيش له بروميت.'
+  };
+  function verdictOnPage() {
+    var c = document.querySelector('header.hero h1 .chip') || document.querySelector('header.hero .chip');
+    return c ? c.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+  function fixPageText() {
+    var v = verdictOnPage();
+    var groups = document.querySelectorAll('.grp');
+    for (var i = 0; i < groups.length; i++) {
+      var h = groups[i].querySelector('h3');
+      if (!h) continue;
+      var ht = h.textContent;
+      if (ht.indexOf('القرار') === 0 || ht.indexOf('القرار:') >= 0) {
+        var p = groups[i].querySelector('p.q');
+        if (p && REASON[v] && p.dataset.fx !== '1') { p.textContent = REASON[v]; p.dataset.fx = '1'; }
+      }
+    }
+    var ps = document.querySelectorAll('.grp p.q');
+    for (var j = 0; j < ps.length; j++) {
+      if (ps[j].dataset.fx === '1') continue;
+      var t = ps[j].textContent;
+      if (t.indexOf('مفيش بروميت') >= 0) {
+        ps[j].textContent = NOPROMPT[v] || 'مفيش بروميت للبند ده: البروميتات بتتكتب للمفقود والجزئي بس، لأنها للعيب المؤكد.';
+        ps[j].dataset.fx = '1';
+      }
+    }
+  }
+  function addExplainer() {
+    var h2 = document.querySelector('section h2');
+    if (!h2 || document.getElementById('fx-explain')) return;
+    var isVerd = /القرارات/.test(document.title) || /القرارات/.test(h2.textContent);
+    var isCases = /حالة|حالات/.test(h2.textContent);
+    if (!isVerd && !isCases) return;
+    var d = document.createElement('div');
+    d.id = 'fx-explain'; d.className = 'note';
+    d.style.cssText = 'margin:10px 0 4px;font-size:14.5px';
+    d.textContent = isVerd
+      ? 'بروميتات الإصلاح بتتكتب للمفقود والجزئي بس. البند المنفّذ أو القاعدة اللي محتاجة مراجعة بشرية مش عيب مؤكد في الكود، فمفيش له بروميت.'
+      : 'كل حالة ليها بروميت لو نتيجتها جزئي أو فاشل. الحالة الناجحة أو المتعطّلة مش عيب في الكود، فمفيش لها بروميت إصلاح.';
+    h2.parentNode.insertBefore(d, h2.nextSibling);
+  }
+  function run() { try { fixPageText(); addExplainer(); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  setTimeout(run, 600);
+  setTimeout(run, 2000);
+})();
