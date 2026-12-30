@@ -122,13 +122,22 @@
   function focusNote(id) {
     var host = document.querySelector('.notehost[data-id="' + id + '"]');
     if (!host) { location.href = 'req-' + id + '.html#notes'; return; }
-    var ta = host.querySelector('textarea');
-    if (!ta) {
-      var btn = host.querySelector('.ailab .fbtn');
-      if (btn) btn.click();
-      ta = host.querySelector('textarea');
+    function tryFocus() {
+      var body = host.querySelector('.aibody');
+      if (body && body.hidden) {
+        var btn = host.querySelector('.ailab .fbtn');
+        if (btn) btn.click();
+      }
+      var ta = host.querySelector('textarea');
+      if (ta) {
+        host.scrollIntoView({ block: 'center' });
+        ta.focus();
+        ta.style.outline = '2px solid #2f6fd0';
+        setTimeout(function () { ta.style.outline = ''; }, 2500);
+      }
     }
-    if (ta) { ta.scrollIntoView({ block: 'center' }); ta.focus(); }
+    tryFocus();
+    setTimeout(tryFocus, 300);
   }
   function verdictSub(id) {
     var rect = menu ? menu.getBoundingClientRect() : { right: 200, top: 100 };
