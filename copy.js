@@ -279,6 +279,39 @@
     var c = document.querySelector('header.hero h1 .chip') || document.querySelector('header.hero .chip');
     return c ? c.textContent.replace(/\s+/g, ' ').trim() : '';
   }
+
+  function reviewBlockHTML(id, v) {
+    var why = NOPROMPT[v] || 'البند ده مش عيب مؤكد في الكود، فمفيش له بروميت إصلاح.';
+    return '<h3>بروميت المراجعة</h3>' +
+      '<p class="q">' + why + ' لكن له <b>بروميت مراجعة</b>: بيمشي الوكيل على الكود وقاعدة البيانات، ويشغّل Playwright لو السلوك مش مقروء من الكود، وبيرجع بقرار (منفّذ / جزئي / مفقود) ومعه الدليل.</p>' +
+      '<div class="entry" data-rpid="' + id + '"><div class="qlab"><span>بروميت مراجعة البند</span>' +
+      '<button class="fbtn" data-rp="' + id + '">انسخ بروميت المراجعة</button>' +
+      '<a class="fbtn" href="review-prompts.html#rp-' + id + '">افتح في صفحة المراجعة</a></div>' +
+      '<pre class="ptext" style="white-space:pre-wrap;font-size:13px;line-height:1.85;margin:0"></pre></div>';
+  }
+  function loadReview(cb) {
+    if (window.REVIEW) { cb(); return; }
+    if (window.__rvQ) { window.__rvQ.push(cb); return; }
+    window.__rvQ = [cb];
+    var sc = document.createElement('script');
+    sc.src = 'review-prompts.js';
+    sc.onload = function () { var q = window.__rvQ || []; window.__rvQ = null; for (var i = 0; i < q.length; i++) q[i](); };
+    sc.onerror = function () { window.__rvQ = null; };
+    document.head.appendChild(sc);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-rp]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    var id = b.getAttribute('data-rp');
+    loadReview(function () {
+      var txt = (window.REVIEW || {})[id] || '';
+      var pre = b.closest('.entry').querySelector('pre');
+      if (pre && txt) pre.textContent = txt;
+      if (txt && window.__copyText) window.__copyText(b, txt);
+      else if (b) b.textContent = 'تعذر تحميل البروميت — افتح صفحة المراجعة';
+    });
+  });
   function fixPageText() {
     var v = verdictOnPage();
     var groups = document.querySelectorAll('.grp');
@@ -291,14 +324,16 @@
         if (p && REASON[v] && p.dataset.fx !== '1') { p.textContent = REASON[v]; p.dataset.fx = '1'; }
       }
     }
-    var ps = document.querySelectorAll('.grp p.q');
-    for (var j = 0; j < ps.length; j++) {
-      if (ps[j].dataset.fx === '1') continue;
-      var t = ps[j].textContent;
-      if (t.indexOf('مفيش بروميت') >= 0) {
-        ps[j].textContent = NOPROMPT[v] || 'مفيش بروميت للبند ده: البروميتات بتتكتب للمفقود والجزئي بس، لأنها للعيب المؤكد.';
-        ps[j].dataset.fx = '1';
-      }
+    var host = document.querySelector('.notehost[data-id]');
+    var itemId = host ? host.dataset.id : '';
+    var gs = document.querySelectorAll('.grp');
+    for (var j = 0; j < gs.length; j++) {
+      var h3 = gs[j].querySelector('h3');
+      if (!h3 || h3.textContent.indexOf('بروميت') < 0) continue;
+      if (gs[j].querySelector('.entry')) continue;            /* already has a fix prompt */
+      if (gs[j].dataset.fx === '1') continue;
+      gs[j].dataset.fx = '1';
+      gs[j].innerHTML = reviewBlockHTML(itemId, v);
     }
   }
   function addExplainer() {
