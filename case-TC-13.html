@@ -168,4 +168,11 @@ function notesDump(){const o=allNotes();return JSON.stringify({exported_at:new D
 function notesTxt(){const o=allNotes();const ids=Object.keys(o).sort();if(!ids.length)return 'مفيش ملاحظات.';return ids.map(id=>'== '+id+' ==\n'+threadText(id)).join('\n\n')}
 function dl(name,text,type){const b=new Blob([text],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 function exportJSON(){dl('medcmms-ai-notes.json',notesDump(),'application/json')}
-function exportTXT(){dl('medcmms-ai-notes.txt',not
+function exportTXT(){dl('medcmms-ai-notes.txt',notesTxt(),'text/plain')}
+function importJSON(text){let d;try{d=JSON.parse(text)}catch(e){alert('الملف مش JSON صالح');return 0}
+ const inc=d.notes||d;if(!inc||typeof inc!=='object'){alert('مفيش ملاحظات في الملف');return 0}
+ const o=allNotes();let n=0;Object.keys(inc).forEach(id=>{const v=inc[id];if(v&&typeof v==='object'){o[id]=Object.assign({agent:'Claude',state:'مفتوح',note:'',reply:''},v);n++}});saveAll(o);renderNotes();return n}
+function importFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const n=importJSON(String(r.result));alert('اتحمّلت '+n+' ملاحظة')};r.readAsText(f)}
+function copyWithThread(b,id){const base=(window.PROMPT_OF&&window.PROMPT_OF(id))||'';const t=threadText(id);const txt=base?base+(t?'\n\n'+t:''):t;navigator.clipboard.writeText(txt).then(()=>{b.textContent='اتنسخ ✓';setTimeout(()=>{b.textContent='انسخ البروميت + الملاحظات'},1600)})}
+function renderNotes(){if(window.__render)window.__render();mountNotes(document)}
+</script><script>mountNotes(document);refreshCounts();</script><footer style="color:#6f8299;font-size:12px;margin-top:24px;text-align:center">كل بند معروض بنصه الحرفي من الملف الأصلي، والقرار مبني على مراجعة الكود + الفحص اللايف.</footer></div><script src="copy.js"></script></body></html>

@@ -97,6 +97,13 @@ table.vt .qv .qtext{font-size:13px;line-height:1.7}
 .aigrid select,.ail textarea{width:100%;background:#08111e;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:13px;margin-top:4px}
 .aimeta{font-size:11.5px;color:#7f93ad;margin-top:6px}
 @media(max-width:700px){.aigrid{grid-template-columns:1fr}}
+
+.thumb{width:132px;height:74px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block;flex:0 0 auto}
+.casehead{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.caselink{font-size:13px;background:#1b3a66;border:1px solid #2f6fd0;border-radius:8px;padding:4px 10px;text-decoration:none;color:#fff}
+#lb{position:fixed;inset:0;background:rgba(3,8,16,.94);display:none;align-items:center;justify-content:center;z-index:99;padding:16px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+@media(max-width:700px){.thumb{width:100%;height:auto;max-height:180px}}
 </style></head><body><div class="wrap"><header class="hero"><h1>الملاحظات والردود — كل بند بملاحظته</h1><div class="sub">MED CMMS · الكود <span class="mono">824a1c06</span> · مقابل BRD v0.3 وUser Stories v0.3 · فحص لايف 30 ديسمبر 2026</div><nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html" aria-current=page>القرارات</a><a href="cases.html">٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="gaps.html">الفجوات</a></nav></header><section><h2>كل الملاحظات والردود</h2><div class="aitools"><span>ملاحظات الذكاء الاصطناعي: <span class="ncount">0</span></span><button class="fbtn" onclick="exportJSON()">تصدير JSON</button><button class="fbtn" onclick="exportTXT()">تصدير نص</button><label class="fbtn">استيراد ملف<input type="file" accept=".json" onchange="importFile(this)" hidden></label></div><div class="cnt" id="cnt"></div><div id="list"></div></section><script>/* ---- AI notes layer (localStorage, no server) ---- */
 const NKEY='medcmms_ai_notes_v1';
 const AGENTS=['Claude','Antigravity','أخرى'];
@@ -160,4 +167,4 @@ function renderNotesPage(){
  if(window.refreshCounts)refreshCounts();
 }
 renderNotesPage();
-</script><footer style="color:#6f8299;font-size:12px;margin-top:24px;text-align:center">كل بند معروض بنصه الحرفي من الملف الأصلي، والقرار مبني على مراجعة الكود + الفحص اللايف.</footer></div></body></html>
+</script><footer style="color:#6f8299;font-size:12px;margin-top:24px;text-align:center">كل بند معروض بنصه الحرفي من الملف الأصلي، والقرار مبني على مراجعة الكود + الفحص اللايف.</footer></div><script src="copy.js"></script></body></html>
