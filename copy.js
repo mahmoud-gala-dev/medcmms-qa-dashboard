@@ -435,14 +435,14 @@
     if (st) { draw(st); return; }
     if (window.QASTATS) { draw(window.QASTATS); return; }
     var sc = document.createElement('script');
-    sc.src = 'stats.js';
+    sc.src = 'stats.js?v=15';
     sc.onload = function () { if (window.QASTATS) draw(window.QASTATS); };
     document.head.appendChild(sc);
   }
   function loadCtx() {
     if (document.querySelector('script[src="ctxmenu.js"]')) return;
     var sc = document.createElement('script');
-    sc.src = 'ctxmenu.js'; sc.async = true;
+    sc.src = 'ctxmenu.js?v=15'; sc.async = true;
     document.head.appendChild(sc);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(); loadCtx(); });

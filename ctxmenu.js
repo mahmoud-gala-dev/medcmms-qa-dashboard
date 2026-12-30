@@ -161,6 +161,15 @@
       { label: 'نسخ اسم الموديول', run: function () { copy(m); } },
       { label: 'نسخ قائمة بنوده', run: function () {
           var txt = ids.map(function (r) { return r.id + ' — ' + r.verdict + ' — ' + r.quote; }).join('\n');
+          if (!txt) {
+            var sec = document.querySelector('[data-mod="' + m.replace(/"/g, '\\"') + '"]');
+            if (sec) {
+              txt = Array.prototype.map.call(sec.querySelectorAll('li[data-id]'), function (li) {
+                var a = li.querySelector('a.iid');
+                return (a ? a.textContent : li.dataset.id) + (li.dataset.q ? ' — ' + li.dataset.q : '');
+              }).join('\n');
+            }
+          }
           copy(txt || m);
         } }
     ];
