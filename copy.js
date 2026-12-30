@@ -324,6 +324,7 @@
         if (p && REASON[v] && p.dataset.fx !== '1') { p.textContent = REASON[v]; p.dataset.fx = '1'; }
       }
     }
+    if (!/\/req-[^\/]+\.html$/.test(location.pathname)) return;
     var host = document.querySelector('.notehost[data-id]');
     var itemId = host ? host.dataset.id : '';
     var gs = document.querySelectorAll('.grp');
@@ -355,4 +356,13 @@
   else run();
   setTimeout(run, 600);
   setTimeout(run, 2000);
+})();
+
+/* ---- AI generator (Groq) on item and case pages ---- */
+(function () {
+  if (!/\/req-[^\/]+\.html$/.test(location.pathname) && !/\/case-TC-\d+\.html$/.test(location.pathname)) return;
+  if (document.querySelector('script[src="ai.js"]')) return;
+  var sc = document.createElement('script');
+  sc.src = 'ai.js'; sc.async = true;
+  document.head.appendChild(sc);
 })();

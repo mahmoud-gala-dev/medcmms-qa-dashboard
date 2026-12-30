@@ -1,0 +1,51 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البروميتات المولّدة بالـAI — MED CMMS QA</title><link rel="stylesheet" href="site.css"></head><body><div class="wrap">
+<header class="hero"><h1>البروميتات المولّدة بالـAI</h1>
+<div class="sub">MED CMMS · كل اللي ولّدته من Groq ومحفوظ في المتصفح ده · مفيش أي حاجة بتتبعت لسيرفر</div>
+<nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html">القرارات</a><a href="cases.html">٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="review-prompts.html">بروميت المراجعة</a><a href="ai-prompts.html" aria-current=page>مولّد الـAI</a><a href="gaps.html">الفجوات</a></nav></header>
+<section>
+<div class="grp"><h3>إزاي بيشتغل</h3>
+<p class="q">المفتاح بيتخزن في localStorage بتاع المتصفح ده بس، وبيتبعت لـGroq لوحده. البروميتات المحفوظة هنا محفوظة في نفس المتصفح.</p>
+<p class="q">توليد بروميت اختبار Playwright أو مراجعة منطق بند بيحصل من صفحة البند أو صفحة الحالة نفسها (قسم «مولّد بالـAI — Groq» في آخر الصفحة).</p>
+<div class="aitools"><span class="chip" id="ai-key-state">—</span>
+<a class="fbtn" href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>
+<button class="fbtn" onclick="AIP.exportJSON()">تصدير JSON</button>
+<button class="fbtn" onclick="AIP.exportTXT()">تصدير نص</button>
+<button class="fbtn" onclick="AIP.clearAll()">امسح الكل</button></div></div>
+<div id="aip-list"></div>
+</section></div>
+<script>
+var AIP=(function(){
+ var K='medcmms_ai_generated', KK='medcmms_groq_key';
+ function all(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}}
+ function save(a){localStorage.setItem(K,JSON.stringify(a));render()}
+ function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+ function render(){
+  var a=all(), host=document.getElementById('aip-list');
+  var ks=document.getElementById('ai-key-state');
+  ks.textContent=(localStorage.getItem(KK)||'').trim()?'مفتاح Groq محفوظ في المتصفح':'مفيش مفتاح Groq';
+  ks.className='chip '+((localStorage.getItem(KK)||'').trim()?'done':'miss');
+  if(!a.length){host.innerHTML='<div class="grp"><h3>مفيش بروميتات محفوظة</h3><p class="q">افتح صفحة بند أو حالة، واضغط «ولّد بروميت اختبار Playwright» أو «راجع المنطق»، وبعدها «احفظ في صفحة البروميتات».</p></div>';return}
+  host.innerHTML=a.map(function(x,i){
+   return '<div class="grp"><h3>'+esc(x.id)+' — '+(x.kind==='playwright'?'بروميت Playwright':'مراجعة منطق')+' <span class="tag">'+esc(x.model)+'</span> <span class="tag">'+esc((x.ts||'').replace('T',' ').slice(0,16))+'</span></h3>'
+   +'<div class="aitools"><button class="fbtn" data-copy="'+i+'">انسخ</button><button class="fbtn" data-del="'+i+'">امسح</button>'
+   +'<a class="fbtn" href="'+(x.kind==='playwright'?'':'')+(/^TC-/.test(x.id)?'case-'+x.id+'.html':'req-'+x.id+'.html')+'">افتح الصفحة</a></div>'
+   +'<pre class="ptext" style="white-space:pre-wrap;font-size:13px;line-height:1.85;margin:0">'+esc(x.text)+'</pre></div>'
+  }).join('');
+ }
+ document.addEventListener('click',function(ev){
+  var c=ev.target.closest('[data-copy]'), d=ev.target.closest('[data-del]');
+  if(c){var t=all()[+c.getAttribute('data-copy')].text; if(window.__copyText)window.__copyText(c,t); else {navigator.clipboard.writeText(t);c.textContent='اتنسخ ✓'}}
+  if(d){var a=all();a.splice(+d.getAttribute('data-del'),1);save(a)}
+ });
+ function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1200)}
+ function exportJSON(){dl('medcmms-ai-generated.json',JSON.stringify({exported_at:new Date().toISOString(),items:all()},null,1),'application/json')}
+ function exportTXT(){dl('medcmms-ai-generated.txt',all().map(function(x){return '== '+x.id+' — '+x.kind+' ('+x.model+') ==\n'+x.text}).join('\n\n')||'مفيش')}
+ function clearAll(){if(confirm('تمسح كل البروميتات المحفوظة؟'))save([])}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
+ return {render:render,exportJSON:exportJSON,exportTXT:exportTXT,clearAll:clearAll};
+})();
+</script>
+<script src="copy.js"></script>
+</body></html>
