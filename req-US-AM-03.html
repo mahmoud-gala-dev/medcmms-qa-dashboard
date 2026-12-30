@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US-AM-03 — MED CMMS QA</title><link rel="stylesheet" href="site.css"></head><body><div class="wrap">
+<header class="hero"><h1><span class="mono">US-AM-03</span> <span class="chip miss">مشتق: مفقود</span></h1>
+<div class="sub">User Stories v0.3 · صفحة تفاصيل الأصل · الأصول · US</div>
+<nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html">القرارات</a><a href="cases.html">٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="gaps.html">الفجوات</a></nav></header>
+<section>
+<div class="qblock"><div class="qlab"><span>نص البند من الملف</span>
+<button class="fbtn" onclick="cp(this)">نسخ</button></div>
+<div class="qtext" data-full="**كـ** مستخدم مخوّل **أريد** كل بيانات الجهاز في صفحة واحدة **حتى** لا أتنقل بين شاشات.
+&gt; Must · FR-AM-07..08، FR-AM-22، FR-AM-34 · `معتمد`، وكارت التواريخ `قرار` · ✔ Q-15
+
+- **AC-AM-03.1 Positive —** **When** أفتح الأصل **Then** تظهر الكروت المعتمدة في صفحة واحدة دون Tabs، مع صورة رئيسية واحدة.
+- **AC-AM-03.2 Positive —** **Then** يعرض الرأس الاسم والرقم والحالتين، والإجراءات الخمسة حسب الصلاحية.
+- **AC-AM-03.3 Positive —** **Then** يعرض كارت Asset Lifecycle &amp; Key Dates: Installation Date وCommissioning Date وLast Inventory Date وRetirement Date.
+- **AC-AM-03.4 Negative —** **Then** لا يظهر Asset Health أو Technical Specifications أو Asset Custodian أو زر Schedule PM.
+- **AC-AM-03.5 Edge —** **Given** تعديل بيانات الأصل اليوم **Then** لا يتغير Last Inventory Date.">**كـ** مستخدم مخوّل **أريد** كل بيانات الجهاز في صفحة واحدة **حتى** لا أتنقل بين شاشات.
+&gt; Must · FR-AM-07..08، FR-AM-22، FR-AM-34 · `معتمد`، وكارت التواريخ `قرار` · ✔ Q-15
+
+- **AC-AM-03.1 Positive —** **When** أفتح الأصل **Then** تظهر الكروت المعتمدة في صفحة واحدة دون Tabs، مع صورة رئيسية واحدة.
+- **AC-AM-03.2 Positive —** **Then** يعرض الرأس الاسم والرقم والحالتين، والإجراءات الخمسة حسب الصلاحية.
+- **AC-AM-03.3 Positive —** **Then** يعرض كارت Asset Lifecycle &amp; Key Dates: Installation Date وCommissioning Date وLast Inventory Date وRetirement Date.
+- **AC-AM-03.4 Negative —** **Then** لا يظهر Asset Health أو Technical Specifications أو Asset Custodian أو زر Schedule PM.
+- **AC-AM-03.5 Edge —** **Given** تعديل بيانات الأصل اليوم **Then** لا يتغير Last Inventory Date.</div>
+<div class="qsrc">User Stories v0.3 · القسم صفحة تفاصيل الأصل · وسم الملف: —</div></div>
+
+<div class="grp"><h3>القرار: مشتق: مفقود</h3><p class="q">مشتق من متطلب أكبر، ومفيش له أثر في الكود.</p></div>
+
+<div class="kpis"><div class="kpi"><div class="l">النوع</div><div class="n" style="font-size:15px">US</div></div><div class="kpi"><div class="l">الموديول</div><div class="n" style="font-size:15px">الأصول</div></div><div class="kpi"><div class="l">الأولوية</div><div class="n" style="font-size:15px">عالي</div></div><div class="kpi"><div class="l">الأدوار</div><div class="n" style="font-size:15px">عام</div></div><div class="kpi"><div class="l">الملف</div><div class="n" style="font-size:15px">User Stories v0.3</div></div><div class="kpi"><div class="l">القسم</div><div class="n" style="font-size:15px">صفحة تفاصيل الأصل</div></div><div class="kpi"><div class="l">وسم الملف</div><div class="n" style="font-size:15px">—</div></div><div class="kpi"><div class="l">ملفات الكود</div><div class="n" style="font-size:15px">مفيش ملف بيشير ليه</div></div></div>
+
+
+
+<div class="grp"><h3>حالات الاختبار المرتبطة</h3><p class="q">مفيش حالة اختبار مربوطة بالبند ده.</p></div>
+
+<div class="grp"><h3>بروميت الإصلاح</h3><p class="q">مفيش بروميت للبند ده لأنه مش في قائمة المفقود/الجزئي. لو عايز بروميت مراجعة، استخدم <a href="fix-prompts.html">صفحة البروميتات</a>.</p></div>
+
+<div class="notehost" data-id="US-AM-03" data-always="1"></div>
+
+<div class="onenav"><a class="fbtn" href="req-US-AM-02.html">‹ السابق</a><span class="pos">US-AM-03 — 364 من 452</span><a class="fbtn" href="req-US-AM-04.html">التالي ›</a><a class="fbtn" href="requirements.html">كل البنود</a></div>
+</section></div>
+<script src="notes.js"></script>
+<script>window.PROMPTS={"US-AM-03": ""};window.PROMPT_OF=function(id){return window.PROMPTS[id]||''};
+document.addEventListener('DOMContentLoaded',function(){try{mountNotes(document);refreshCounts();}catch(err){}});</script>
+<script src="copy.js"></script>
+</body></html>
