@@ -61,8 +61,10 @@
       if (card.id && card.id.indexOf('item-') === 0) return { id: card.id.slice(5), el: card };
       if (mono) return { id: mono.textContent.trim(), el: card };
     }
-    var host = document.querySelector('.notehost[data-id]');
-    if (host && !el.closest('.ctxmenu')) return { id: host.dataset.id, el: document.querySelector('section') };
+    if (/\/(req-[^\/]+\.html|case-TC-\d+\.html)$/.test(location.pathname)) {
+      var host = document.querySelector('.notehost[data-id]');
+      if (host && !el.closest('.ctxmenu')) return { id: host.dataset.id, el: document.querySelector('section') };
+    }
     return null;
   }
   function moduleOf(el) {
