@@ -76,6 +76,31 @@
     if (tr && tr.querySelector('a[href^="#mod-"]')) return decodeURIComponent(tr.querySelector('a[href^="#mod-"]').getAttribute('href').slice(5));
     return null;
   }
+
+  function navTargets(id) {
+    /* detail pages: use the same links the top strip uses, so both do exactly the same thing */
+    var strip = document.querySelector('.onenav');
+    if (strip) {
+      var links = Array.prototype.filter.call(strip.querySelectorAll('a[href]'), function (a) {
+        return /^(req|case)-[^\/]+\.html$/.test(a.getAttribute('href'));
+      });
+      var cur = (strip.querySelector('.pos') || {}).textContent || '';
+      if (cur.indexOf(id) >= 0 && links.length) {
+        return { prev: links[0] ? links[0].getAttribute('href') : null,
+                 next: links[1] ? links[1].getAttribute('href') : null,
+                 all: /^TC-/.test(id) ? 'cases.html' : 'requirements.html' };
+      }
+    }
+    var d = window.DATA || [];
+    var idx = -1;
+    for (var i = 0; i < d.length; i++) if (d[i].id === id) { idx = i; break; }
+    if (idx < 0) return { prev: null, next: null, all: /^TC-/.test(id) ? 'cases.html' : 'requirements.html' };
+    return {
+      prev: idx > 0 ? 'req-' + d[idx - 1].id + '.html' : null,
+      next: idx < d.length - 1 ? 'req-' + d[idx + 1].id + '.html' : null,
+      all: 'requirements.html'
+    };
+  }
   function itemMenu(id) {
     var d = dataFor(id);
     var quote = '';
@@ -84,7 +109,13 @@
       var q = document.querySelector('.qtext[data-full]');
       if (q) quote = q.dataset.full || q.textContent || '';
     }
-    var items = [
+    var nav = navTargets(id);
+    var items = [];
+    if (nav.prev) items.push({ label: '‹ البند السابق', run: function () { location.href = nav.prev; } });
+    if (nav.next) items.push({ label: 'البند التالي ›', run: function () { location.href = nav.next; } });
+    items.push({ label: 'كل البنود', run: function () { location.href = nav.all; } });
+    items.push({ sep: 1 });
+    items = items.concat([
       { label: 'افتح صفحة البند', run: function () { location.href = 'req-' + id + '.html'; } },
       { label: 'نسخ رقم البند', run: function () { copy(id); } },
       { label: 'نسخ اللينك المباشر', run: function () { copy(abs('req-' + id + '.html')); } },
@@ -98,7 +129,7 @@
       { label: 'تصدير البند (JSON)', run: function () {
           dl('item-' + id + '.json', JSON.stringify({ id: id, item: d || null, quote: quote, url: abs('req-' + id + '.html'), exported_at: new Date().toISOString() }, null, 1));
         } }
-    ];
+    ]);
     return items;
   }
   function copyPrompt(kind, id) {

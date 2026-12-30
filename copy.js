@@ -378,7 +378,7 @@
 
 /* ---- build stamp so a stale cached page is obvious ---- */
 (function () {
-  var BUILD = 'v15 · 30 ديسمبر 2026';
+  var BUILD = 'v16 · 30 ديسمبر 2026';
   window.__QA_BUILD = BUILD;
   function stamp() {
     var h = document.querySelector('header.hero');
@@ -435,17 +435,36 @@
     if (st) { draw(st); return; }
     if (window.QASTATS) { draw(window.QASTATS); return; }
     var sc = document.createElement('script');
-    sc.src = 'stats.js?v=15';
+    sc.src = 'stats.js?v=16';
     sc.onload = function () { if (window.QASTATS) draw(window.QASTATS); };
     document.head.appendChild(sc);
   }
   function loadCtx() {
     if (document.querySelector('script[src="ctxmenu.js"]')) return;
     var sc = document.createElement('script');
-    sc.src = 'ctxmenu.js?v=15'; sc.async = true;
+    sc.src = 'ctxmenu.js?v=16'; sc.async = true;
     document.head.appendChild(sc);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(); loadCtx(); });
   else { boot(); loadCtx(); }
   setTimeout(boot, 1500);
+})();
+
+/* ---- keep the navigation strip complete: case pages get the same position counter ---- */
+(function () {
+  function ensureStrip() {
+    if (!/\/case-TC-\d+\.html$/.test(location.pathname)) return;
+    var strip = document.querySelector('.onenav');
+    if (!strip || strip.querySelector('.pos')) return;
+    var m = location.pathname.match(/case-(TC-\d+)\.html/);
+    if (!m) return;
+    var n = parseInt(m[1].replace('TC-', ''), 10);
+    var span = document.createElement('span');
+    span.className = 'pos';
+    span.textContent = m[1] + ' — ' + n + ' من 24';
+    strip.insertBefore(span, strip.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureStrip);
+  else ensureStrip();
+  setTimeout(ensureStrip, 800);
 })();
