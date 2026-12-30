@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US-CAT-03 — MED CMMS QA</title><link rel="stylesheet" href="site.css"></head><body><div class="wrap">
+<header class="hero"><h1><span class="mono">US-CAT-03</span> <span class="chip part">مشتق: جزئي</span></h1>
+<div class="sub">User Stories v0.3 · التحكم في عناصر الكتالوج · الكتالوج · US</div>
+<nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html">القرارات</a><a href="cases.html">٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="gaps.html">الفجوات</a></nav></header>
+<section>
+<div class="qblock"><div class="qlab"><span>نص البند من الملف</span>
+<button class="fbtn" onclick="cp(this)">نسخ</button></div>
+<div class="qtext" data-full="**كـ** FA **أريد** إيقاف العناصر بدل حذفها **حتى** تبقى الأصول القديمة سليمة.
+&gt; Must · FR-CAT-04..05 · `معتمد`
+
+- **AC-CAT-03.1 Positive —** **When** أوقف عنصراً **Then** يختفي من التسجيل الجديد ويبقى في الأصول الحالية.
+- **AC-CAT-03.2 Negative —** **Given** عنصر مستخدم في أصل **When** أحذفه **Then** يُرفض.
+- **AC-CAT-03.3 Negative —** **Given** مستخدم ليس FA **When** يعدل الكتالوج **Then** يُرفض، ويمكنه الاختيار من العناصر النشطة إن كان مخولاً.
+
+---">**كـ** FA **أريد** إيقاف العناصر بدل حذفها **حتى** تبقى الأصول القديمة سليمة.
+&gt; Must · FR-CAT-04..05 · `معتمد`
+
+- **AC-CAT-03.1 Positive —** **When** أوقف عنصراً **Then** يختفي من التسجيل الجديد ويبقى في الأصول الحالية.
+- **AC-CAT-03.2 Negative —** **Given** عنصر مستخدم في أصل **When** أحذفه **Then** يُرفض.
+- **AC-CAT-03.3 Negative —** **Given** مستخدم ليس FA **When** يعدل الكتالوج **Then** يُرفض، ويمكنه الاختيار من العناصر النشطة إن كان مخولاً.
+
+---</div>
+<div class="qsrc">User Stories v0.3 · القسم التحكم في عناصر الكتالوج · وسم الملف: —</div></div>
+
+<div class="grp"><h3>القرار: مشتق: جزئي</h3><p class="q">مشتق من متطلب أكبر، والجزء الظاهر منه ناقص.</p></div>
+
+<div class="kpis"><div class="kpi"><div class="l">النوع</div><div class="n" style="font-size:15px">US</div></div><div class="kpi"><div class="l">الموديول</div><div class="n" style="font-size:15px">الكتالوج</div></div><div class="kpi"><div class="l">الأولوية</div><div class="n" style="font-size:15px">متوسط</div></div><div class="kpi"><div class="l">الأدوار</div><div class="n" style="font-size:15px">FA</div></div><div class="kpi"><div class="l">الملف</div><div class="n" style="font-size:15px">User Stories v0.3</div></div><div class="kpi"><div class="l">القسم</div><div class="n" style="font-size:15px">التحكم في عناصر الكتالوج</div></div><div class="kpi"><div class="l">وسم الملف</div><div class="n" style="font-size:15px">—</div></div><div class="kpi"><div class="l">ملفات الكود</div><div class="n" style="font-size:15px">مفيش ملف بيشير ليه</div></div></div>
+
+
+
+<div class="grp"><h3>حالات الاختبار المرتبطة</h3><p class="q">مفيش حالة اختبار مربوطة بالبند ده.</p></div>
+
+<div class="grp"><h3>بروميت الإصلاح</h3><p class="q">مفيش بروميت للبند ده لأنه مش في قائمة المفقود/الجزئي. لو عايز بروميت مراجعة، استخدم <a href="fix-prompts.html">صفحة البروميتات</a>.</p></div>
+
+<div class="notehost" data-id="US-CAT-03" data-always="1"></div>
+
+<div class="onenav"><a class="fbtn" href="req-US-CAT-02.html">‹ السابق</a><span class="pos">US-CAT-03 — 361 من 452</span><a class="fbtn" href="req-US-AM-01.html">التالي ›</a><a class="fbtn" href="requirements.html">كل البنود</a></div>
+</section></div>
+<script src="notes.js"></script>
+<script>window.PROMPTS={"US-CAT-03": ""};window.PROMPT_OF=function(id){return window.PROMPTS[id]||''};
+document.addEventListener('DOMContentLoaded',function(){try{mountNotes(document);refreshCounts();}catch(err){}});</script>
+<script src="copy.js"></script>
+</body></html>

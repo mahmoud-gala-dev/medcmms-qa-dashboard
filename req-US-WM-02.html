@@ -1,0 +1,47 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US-WM-02 — MED CMMS QA</title><link rel="stylesheet" href="site.css"></head><body><div class="wrap">
+<header class="hero"><h1><span class="mono">US-WM-02</span> <span class="chip miss">مشتق: مفقود</span></h1>
+<div class="sub">User Stories v0.3 · سجل الأوامر · أوامر الشغل · US</div>
+<nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html">القرارات</a><a href="cases.html">٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="gaps.html">الفجوات</a></nav></header>
+<section>
+<div class="qblock"><div class="qlab"><span>نص البند من الملف</span>
+<button class="fbtn" onclick="cp(this)">نسخ</button></div>
+<div class="qtext" data-full="**كـ** مستخدم مخوّل **أريد** سجلاً موحداً لكل الأنواع بأعمدة أرتبها **حتى** أعمل بالشكل المناسب لي.
+&gt; Must · FR-WM-03..07 · `معتمد` · ✔ Q-10 (Due Date)
+
+- **AC-WM-02.1 Positive —** **When** أفتح السجل أول مرة **Then** تظهر الأعمدة الاثنا عشر بالترتيب المعتمد لكل الأنواع.
+- **AC-WM-02.2 Positive —** **When** أرتب الأعمدة أو أخفيها ثم أعود لاحقاً **Then** تبقى تفضيلاتي، ولا تتأثر شاشات غيري.
+- **AC-WM-02.3 Positive —** **When** أفلتر بخرق Response أو Resolution (كل منهما مستقل) وأصدّر Excel **Then** يحتوي الملف النتائج المفلترة ضمن نطاقي.
+- **AC-WM-02.4 Negative —** **Given** أنا ENG **Then** لا تظهر أوامر خارج المعين لي أو المسموح به.
+- **AC-WM-02.5 Edge —** **When** أختار Reset **Then** يعود الترتيب الافتراضي.
+- **AC-WM-02.6 Positive —** **Given** أمر أُنشئ 10:00 AM وهدف Resolution له 8 ساعات **Then** يظهر Due Date في 06:00 PM من اليوم نفسه.">**كـ** مستخدم مخوّل **أريد** سجلاً موحداً لكل الأنواع بأعمدة أرتبها **حتى** أعمل بالشكل المناسب لي.
+&gt; Must · FR-WM-03..07 · `معتمد` · ✔ Q-10 (Due Date)
+
+- **AC-WM-02.1 Positive —** **When** أفتح السجل أول مرة **Then** تظهر الأعمدة الاثنا عشر بالترتيب المعتمد لكل الأنواع.
+- **AC-WM-02.2 Positive —** **When** أرتب الأعمدة أو أخفيها ثم أعود لاحقاً **Then** تبقى تفضيلاتي، ولا تتأثر شاشات غيري.
+- **AC-WM-02.3 Positive —** **When** أفلتر بخرق Response أو Resolution (كل منهما مستقل) وأصدّر Excel **Then** يحتوي الملف النتائج المفلترة ضمن نطاقي.
+- **AC-WM-02.4 Negative —** **Given** أنا ENG **Then** لا تظهر أوامر خارج المعين لي أو المسموح به.
+- **AC-WM-02.5 Edge —** **When** أختار Reset **Then** يعود الترتيب الافتراضي.
+- **AC-WM-02.6 Positive —** **Given** أمر أُنشئ 10:00 AM وهدف Resolution له 8 ساعات **Then** يظهر Due Date في 06:00 PM من اليوم نفسه.</div>
+<div class="qsrc">User Stories v0.3 · القسم سجل الأوامر · وسم الملف: —</div></div>
+
+<div class="grp"><h3>القرار: مشتق: مفقود</h3><p class="q">مشتق من متطلب أكبر، ومفيش له أثر في الكود.</p></div>
+
+<div class="kpis"><div class="kpi"><div class="l">النوع</div><div class="n" style="font-size:15px">US</div></div><div class="kpi"><div class="l">الموديول</div><div class="n" style="font-size:15px">أوامر الشغل</div></div><div class="kpi"><div class="l">الأولوية</div><div class="n" style="font-size:15px">عالي</div></div><div class="kpi"><div class="l">الأدوار</div><div class="n" style="font-size:15px">ENG</div></div><div class="kpi"><div class="l">الملف</div><div class="n" style="font-size:15px">User Stories v0.3</div></div><div class="kpi"><div class="l">القسم</div><div class="n" style="font-size:15px">سجل الأوامر</div></div><div class="kpi"><div class="l">وسم الملف</div><div class="n" style="font-size:15px">—</div></div><div class="kpi"><div class="l">ملفات الكود</div><div class="n" style="font-size:15px">مفيش ملف بيشير ليه</div></div></div>
+
+
+
+<div class="grp"><h3>حالات الاختبار المرتبطة</h3><p class="q"><a href="case-TC-22.html">TC-22</a></p></div>
+
+<div class="grp"><h3>بروميت الإصلاح</h3><p class="q">مفيش بروميت للبند ده لأنه مش في قائمة المفقود/الجزئي. لو عايز بروميت مراجعة، استخدم <a href="fix-prompts.html">صفحة البروميتات</a>.</p></div>
+
+<div class="notehost" data-id="US-WM-02" data-always="1"></div>
+
+<div class="onenav"><a class="fbtn" href="req-US-WM-01.html">‹ السابق</a><span class="pos">US-WM-02 — 382 من 452</span><a class="fbtn" href="req-US-WM-03.html">التالي ›</a><a class="fbtn" href="requirements.html">كل البنود</a></div>
+</section></div>
+<script src="notes.js"></script>
+<script>window.PROMPTS={"US-WM-02": ""};window.PROMPT_OF=function(id){return window.PROMPTS[id]||''};
+document.addEventListener('DOMContentLoaded',function(){try{mountNotes(document);refreshCounts();}catch(err){}});</script>
+<script src="copy.js"></script>
+</body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US-INV-06 — MED CMMS QA</title><link rel="stylesheet" href="site.css"></head><body><div class="wrap">
+<header class="hero"><h1><span class="mono">US-INV-06</span> <span class="chip part">مشتق: جزئي</span></h1>
+<div class="sub">User Stories v0.3 · تحويل بين المخازن · المخزون وقطع الغيار · US</div>
+<nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html">القرارات</a><a href="cases.html">٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="gaps.html">الفجوات</a></nav></header>
+<section>
+<div class="qblock"><div class="qlab"><span>نص البند من الملف</span>
+<button class="fbtn" onclick="cp(this)">نسخ</button></div>
+<div class="qtext" data-full="**كـ** SK **أريد** إرسال كمية لمخزن آخر وتأكيد استلامها **حتى** لا تضيع في الطريق.
+&gt; Must · FR-INV-019..021 · `SRS`
+
+- **AC-INV-06.1 Positive —** **When** أرسل 10 **Then** تصبح In Transit وغير متاحة في المصدر.
+- **AC-INV-06.2 Positive —** **When** يستلم المخزن الآخر 8 سليمة و1 تالفة **Then** تتاح 8 في الـ Bin المختار، ويُسجل 1 تالف و1 ناقص.
+- **AC-INV-06.3 Negative —** **Given** كمية In Transit **Then** لا يمكن طلبها أو صرفها من أي مخزن.">**كـ** SK **أريد** إرسال كمية لمخزن آخر وتأكيد استلامها **حتى** لا تضيع في الطريق.
+&gt; Must · FR-INV-019..021 · `SRS`
+
+- **AC-INV-06.1 Positive —** **When** أرسل 10 **Then** تصبح In Transit وغير متاحة في المصدر.
+- **AC-INV-06.2 Positive —** **When** يستلم المخزن الآخر 8 سليمة و1 تالفة **Then** تتاح 8 في الـ Bin المختار، ويُسجل 1 تالف و1 ناقص.
+- **AC-INV-06.3 Negative —** **Given** كمية In Transit **Then** لا يمكن طلبها أو صرفها من أي مخزن.</div>
+<div class="qsrc">User Stories v0.3 · القسم تحويل بين المخازن · وسم الملف: —</div></div>
+
+<div class="grp"><h3>القرار: مشتق: جزئي</h3><p class="q">مشتق من متطلب أكبر، والجزء الظاهر منه ناقص.</p></div>
+
+<div class="kpis"><div class="kpi"><div class="l">النوع</div><div class="n" style="font-size:15px">US</div></div><div class="kpi"><div class="l">الموديول</div><div class="n" style="font-size:15px">المخزون وقطع الغيار</div></div><div class="kpi"><div class="l">الأولوية</div><div class="n" style="font-size:15px">متوسط</div></div><div class="kpi"><div class="l">الأدوار</div><div class="n" style="font-size:15px">SK</div></div><div class="kpi"><div class="l">الملف</div><div class="n" style="font-size:15px">User Stories v0.3</div></div><div class="kpi"><div class="l">القسم</div><div class="n" style="font-size:15px">تحويل بين المخازن</div></div><div class="kpi"><div class="l">وسم الملف</div><div class="n" style="font-size:15px">—</div></div><div class="kpi"><div class="l">ملفات الكود</div><div class="n" style="font-size:15px">مفيش ملف بيشير ليه</div></div></div>
+
+
+
+<div class="grp"><h3>حالات الاختبار المرتبطة</h3><p class="q">مفيش حالة اختبار مربوطة بالبند ده.</p></div>
+
+<div class="grp"><h3>بروميت الإصلاح</h3><p class="q">مفيش بروميت للبند ده لأنه مش في قائمة المفقود/الجزئي. لو عايز بروميت مراجعة، استخدم <a href="fix-prompts.html">صفحة البروميتات</a>.</p></div>
+
+<div class="notehost" data-id="US-INV-06" data-always="1"></div>
+
+<div class="onenav"><a class="fbtn" href="req-US-INV-05.html">‹ السابق</a><span class="pos">US-INV-06 — 417 من 452</span><a class="fbtn" href="req-US-INV-07.html">التالي ›</a><a class="fbtn" href="requirements.html">كل البنود</a></div>
+</section></div>
+<script src="notes.js"></script>
+<script>window.PROMPTS={"US-INV-06": ""};window.PROMPT_OF=function(id){return window.PROMPTS[id]||''};
+document.addEventListener('DOMContentLoaded',function(){try{mountNotes(document);refreshCounts();}catch(err){}});</script>
+<script src="copy.js"></script>
+</body></html>

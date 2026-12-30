@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US-PLT-01 — MED CMMS QA</title><link rel="stylesheet" href="site.css"></head><body><div class="wrap">
+<header class="hero"><h1><span class="mono">US-PLT-01</span> <span class="chip part">مشتق: جزئي</span></h1>
+<div class="sub">User Stories v0.3 · إنشاء منشأة معزولة · المنصة والمنشآت · US</div>
+<nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html">القرارات</a><a href="cases.html">٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="gaps.html">الفجوات</a></nav></header>
+<section>
+<div class="qblock"><div class="qlab"><span>نص البند من الملف</span>
+<button class="fbtn" onclick="cp(this)">نسخ</button></div>
+<div class="qtext" data-full="**كـ** PSA **أريد** إنشاء منشأة وإدارتها **حتى** تعمل كل منشأة ببيانات مستقلة.
+&gt; Must · FR-PLT-001..003، FR-PLT-014 · `SRS`، والعزل `معتمد`
+
+- **AC-PLT-01.1 Positive —** **Given** أنا PSA **When** أنشئ منشأة جديدة **Then** تصبح جاهزة ببيانات وإعدادات مستقلة، ويبدأ ترقيم أوامرها من WO-000001.
+- **AC-PLT-01.2 Negative —** **Given** مستخدم في المنشأة A **When** يفتح رابط سجل أو ملف من المنشأة B **Then** يُرفض الطلب دون كشف أي بيانات.
+- **AC-PLT-01.3 Negative —** **Given** مستخدم ليس PSA **When** يحاول إنشاء منشأة **Then** يُرفض.
+- **AC-PLT-01.4 Edge —** **Given** المنشأتان A وB لديهما الرقم WO-000001 **When** يبحث مستخدم A عنه **Then** يظهر أمر منشأته فقط.
+- **AC-PLT-01.5 Positive —** **When** أنشئ المنشأة **Then** أنشئ معها حساب أول FA ليبدأ إعدادها.">**كـ** PSA **أريد** إنشاء منشأة وإدارتها **حتى** تعمل كل منشأة ببيانات مستقلة.
+&gt; Must · FR-PLT-001..003، FR-PLT-014 · `SRS`، والعزل `معتمد`
+
+- **AC-PLT-01.1 Positive —** **Given** أنا PSA **When** أنشئ منشأة جديدة **Then** تصبح جاهزة ببيانات وإعدادات مستقلة، ويبدأ ترقيم أوامرها من WO-000001.
+- **AC-PLT-01.2 Negative —** **Given** مستخدم في المنشأة A **When** يفتح رابط سجل أو ملف من المنشأة B **Then** يُرفض الطلب دون كشف أي بيانات.
+- **AC-PLT-01.3 Negative —** **Given** مستخدم ليس PSA **When** يحاول إنشاء منشأة **Then** يُرفض.
+- **AC-PLT-01.4 Edge —** **Given** المنشأتان A وB لديهما الرقم WO-000001 **When** يبحث مستخدم A عنه **Then** يظهر أمر منشأته فقط.
+- **AC-PLT-01.5 Positive —** **When** أنشئ المنشأة **Then** أنشئ معها حساب أول FA ليبدأ إعدادها.</div>
+<div class="qsrc">User Stories v0.3 · القسم إنشاء منشأة معزولة · وسم الملف: —</div></div>
+
+<div class="grp"><h3>القرار: مشتق: جزئي</h3><p class="q">مشتق من متطلب أكبر، والجزء الظاهر منه ناقص.</p></div>
+
+<div class="kpis"><div class="kpi"><div class="l">النوع</div><div class="n" style="font-size:15px">US</div></div><div class="kpi"><div class="l">الموديول</div><div class="n" style="font-size:15px">المنصة والمنشآت</div></div><div class="kpi"><div class="l">الأولوية</div><div class="n" style="font-size:15px">متوسط</div></div><div class="kpi"><div class="l">الأدوار</div><div class="n" style="font-size:15px">FA · PSA</div></div><div class="kpi"><div class="l">الملف</div><div class="n" style="font-size:15px">User Stories v0.3</div></div><div class="kpi"><div class="l">القسم</div><div class="n" style="font-size:15px">إنشاء منشأة معزولة</div></div><div class="kpi"><div class="l">وسم الملف</div><div class="n" style="font-size:15px">—</div></div><div class="kpi"><div class="l">ملفات الكود</div><div class="n" style="font-size:15px">مفيش ملف بيشير ليه</div></div></div>
+
+
+
+<div class="grp"><h3>حالات الاختبار المرتبطة</h3><p class="q"><a href="case-TC-01.html">TC-01</a> · <a href="case-TC-02.html">TC-02</a> · <a href="case-TC-23.html">TC-23</a></p></div>
+
+<div class="grp"><h3>بروميت الإصلاح</h3><p class="q">مفيش بروميت للبند ده لأنه مش في قائمة المفقود/الجزئي. لو عايز بروميت مراجعة، استخدم <a href="fix-prompts.html">صفحة البروميتات</a>.</p></div>
+
+<div class="notehost" data-id="US-PLT-01" data-always="1"></div>
+
+<div class="onenav"><a class="fbtn" href="req-NFR-013.html">‹ السابق</a><span class="pos">US-PLT-01 — 341 من 452</span><a class="fbtn" href="req-US-PLT-02.html">التالي ›</a><a class="fbtn" href="requirements.html">كل البنود</a></div>
+</section></div>
+<script src="notes.js"></script>
+<script>window.PROMPTS={"US-PLT-01": ""};window.PROMPT_OF=function(id){return window.PROMPTS[id]||''};
+document.addEventListener('DOMContentLoaded',function(){try{mountNotes(document);refreshCounts();}catch(err){}});</script>
+<script src="copy.js"></script>
+</body></html>
