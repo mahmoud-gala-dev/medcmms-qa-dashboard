@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MED CMMS — مراجعة QA شاملة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07111f;--card:#0d1b2e;--ink:#e8eef7;--ink2:#9fb0c7;--line:#1c2c44;--accent:#4d8dff;--ok:#2ecc8f;--warn:#f0b429;--bad:#ff5f56;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Readex Pro",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+header.hero{background:linear-gradient(135deg,#0b2a55,#07111f 70%);border:1px solid var(--line);border-radius:20px;padding:28px}
+h1{margin:0 0 6px;font-size:30px;font-weight:800}
+.sub{color:var(--ink2);font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi .n{font-size:34px;font-weight:800;color:var(--accent)}
+.kpi .l{color:var(--ink2);font-size:14px;margin-top:4px}
+section{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+h2{margin:0 0 14px;font-size:20px}
+p{color:#cfdaea;margin:0 0 12px}
+.brow{display:flex;align-items:center;gap:12px;margin-top:10px}
+.bname{min-width:170px;font-weight:600}
+.btrack{flex:1;height:10px;background:#122238;border-radius:99px;overflow:hidden}
+.bfill{display:block;height:100%;background:linear-gradient(90deg,#2f6fd0,#4d8dff);border-radius:99px}
+.bval{width:52px;text-align:left;color:var(--ok);font-weight:700}
+.bnote{color:#7f93ad;font-size:12.5px;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:13px}
+.num{color:var(--ok);font-weight:700;white-space:nowrap}
+.mono{font-family:ui-monospace,monospace;color:#8fb6ff;font-size:13px}
+.exp{color:#9fb0c7;font-size:13px} .act{color:#c9d7ea;font-size:13px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.chip.pass{background:rgba(46,204,143,.15);color:var(--ok)}
+.chip.partial{background:rgba(240,180,41,.15);color:var(--warn)}
+.chip.blocked{background:rgba(77,141,255,.15);color:#8fb6ff}
+.chip.fail{background:rgba(255,95,86,.15);color:var(--bad)}
+.chip.untested{background:rgba(159,176,199,.15);color:var(--ink2)}
+.defect{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#0a1626}
+.dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.defect p{margin:8px 0 0;color:#bccbdd;font-size:14px}
+ul{margin:0;padding-inline-start:20px;color:#cfdaea}
+footer{color:#6f8299;font-size:13px;margin-top:26px;text-align:center}
+@media(max-width:640px){h1{font-size:23px}.bname{min-width:110px;font-size:13.5px}.kpi .n{font-size:28px}table{font-size:13px}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+<h1>MED CMMS — مراجعة QA شاملة</h1>
+<div class="sub">الكود <span class="mono">824a1c06</span> · 29 ديسمبر 2026 · الموقع اللايف 30 ديسمبر 2026 · مقابل BRD v0.3</div>
+<div class="kpis">
+<div class="kpi"><div class="n">70%</div><div class="l">نسبة التنفيذ — 258 متطلب في النطاق</div></div>
+<div class="kpi"><div class="n">72%</div><div class="l">جاهزية الموقع من 100</div></div>
+<div class="kpi"><div class="n">24</div><div class="l">حالة اختبار — ناجح 9 · جزئي 6 · محجوب 7 · فاشل 1 · غير مختبر 1</div></div>
+<div class="kpi"><div class="n">553</div><div class="l">نداء API لايف على 7 أدوار · صفر أخطاء 500</div></div>
+</div>
+</header>
+<section>
+<h2>الخلاصة</h2>
+<p>النظام مبني بنسبة كبيرة وشغال فعليًا على الموقع، لكن عيب واحد بيوقف دورة العمل الأساسية (إسناد طلب صيانة)، وبيانات الديمو ناقصة بتخلي أرقام لوحات المتابعة مضللة.</p>
+</section>
+<section>
+<h2>كيف حسبت النسبة</h2>
+<p>كل متطلب في BRD v0.3 اتقاس بثلاث طبقات أدلة: ذكر رقم المتطلب في الكود والاختبارات، وجود الشاشة أو النقطة على الموقع اللايف، وقراءة كود الموديول. المتطلبات الملغية والمستبدلة (FR-AST وFR-WO، 22 متطلب) مستبعدة حسب §18.2. المتطلب اللي ليه دليل في طبقة واحدة اتحسب جزئي، واللي مالوش دليل اتأكد يدويًا قبل ما يتعد مفقود.</p>
+<table><thead><tr><th>التصنيف</th><th>العدد</th><th>المعنى</th></tr></thead><tbody>
+<tr><td>منفّذ ومتتبَّع</td><td class="num">100</td><td>رقم المتطلب في الكود + اختبار أو شاشة (38.8%)</td></tr>
+<tr><td>مرجّح من الكود</td><td class="num">39</td><td>ميزة موجودة بلا تتبع لرقم المتطلب</td></tr>
+<tr><td>جزئي</td><td class="num">113</td><td>دليل في طبقة واحدة (API بدون واجهة أو العكس)</td></tr>
+<tr><td>مفقود</td><td class="num">6</td><td>مفيش دليل بعد التأكيد اليدوي</td></tr>
+</tbody></table>
+</section>
+<section>
+<h2>التنفيذ حسب الموديول</h2>
+      <div class="brow"><span class="bname">الموردون</span><span class="btrack"><span class="bfill" style="width:100%"></span></span><span class="bval">100%</span></div>
+      <div class="bnote">2 متطلب · 2 منفّذ · 0 مرجّح · 0 جزئي · 0 مفقود</div>
+      <div class="brow"><span class="bname">لوحات المتابعة</span><span class="btrack"><span class="bfill" style="width:87%"></span></span><span class="bval">87%</span></div>
+      <div class="bnote">3 متطلب · 2 منفّذ · 1 مرجّح · 0 جزئي · 0 مفقود</div>
+      <div class="brow"><span class="bname">المنصة والمنشآت</span><span class="btrack"><span class="bfill" style="width:84%"></span></span><span class="bval">84%</span></div>
+      <div class="bnote">14 متطلب · 9 منفّذ · 3 مرجّح · 2 جزئي · 0 مفقود</div>
+      <div class="brow"><span class="bname">المستخدمون والصلاحيات</span><span class="btrack"><span class="bfill" style="width:83%"></span></span><span class="bval">83%</span></div>
+      <div class="bnote">9 متطلب · 6 منفّذ · 0 مرجّح · 3 جزئي · 0 مفقود</div>
+      <div class="brow"><span class="bname">الإشعارات</span><span class="btrack"><span class="bfill" style="width:82%"></span></span><span class="bval">82%</span></div>
+      <div class="bnote">5 متطلب · 3 منفّذ · 1 مرجّح · 1 جزئي · 0 مفقود</div>
+      <div class="brow"><span class="bname">أوامر الشغل</span><span class="btrack"><span class="bfill" style="width:79%"></span></span><span class="bval">79%</span></div>
+      <div class="bnote">50 متطلب · 29 منفّذ · 5 مرجّح · 15 جزئي · 1 مفقود</div>
+      <div class="brow"><span class="bname">سجل التدقيق</span><span class="btrack"><span class="bfill" style="width:70%"></span></span><span class="bval">70%</span></div>
+      <div class="bnote">5 متطلب · 2 منفّذ · 0 مرجّح · 3 جزئي · 0 مفقود</div>
+      <div class="brow"><span class="bname">الأصول</span><span class="btrack"><span class="bfill" style="width:67%"></span></span><span class="bval">67%</span></div>
+      <div class="bnote">37 متطلب · 10 منفّذ · 18 مرجّح · 8 جزئي · 1 مفقود</div>
+      <div class="brow"><span class="bname">المخزون وقطع الغيار</span><span class="btrack"><span class="bfill" style="width:65%"></span></span><span class="bval">65%</span></div>
+      <div class="bnote">64 متطلب · 19 منفّذ · 0 مرجّح · 45 جزئي · 0 مفقود</div>
+      <div class="brow"><span class="bname">المواقع ونقل الأصول</span><span class="btrack"><span class="bfill" style="width:65%"></span></span><span class="bval">65%</span></div>
+      <div class="bnote">17 متطلب · 5 منفّذ · 0 مرجّح · 12 جزئي · 0 مفقود</div>
+      <div class="brow"><span class="bname">الصيانة الوقائية</span><span class="btrack"><span class="bfill" style="width:65%"></span></span><span class="bval">65%</span></div>
+      <div class="bnote">26 متطلب · 10 منفّذ · 5 مرجّح · 8 جزئي · 3 مفقود</div>
+      <div class="brow"><span class="bname">الكتالوج</span><span class="btrack"><span class="bfill" style="width:63%"></span></span><span class="bval">63%</span></div>
+      <div class="bnote">6 متطلب · 1 منفّذ · 3 مرجّح · 2 جزئي · 0 مفقود</div>
+      <div class="brow"><span class="bname">فرق الصيانة</span><span class="btrack"><span class="bfill" style="width:58%"></span></span><span class="bval">58%</span></div>
+      <div class="bnote">13 متطلب · 2 منفّذ · 0 مرجّح · 11 جزئي · 0 مفقود</div>
+      <div class="brow"><span class="bname">بوابة مقدّم الطلب</span><span class="btrack"><span class="bfill" style="width:52%"></span></span><span class="bval">52%</span></div>
+      <div class="bnote">4 متطلب · 0 منفّذ · 1 مرجّح · 3 جزئي · 0 مفقود</div>
+      <div class="brow"><span class="bname">المشتريات</span><span class="btrack"><span class="bfill" style="width:40%"></span></span><span class="bval">40%</span></div>
+      <div class="bnote">3 متطلب · 0 منفّذ · 2 مرجّح · 0 جزئي · 1 مفقود</div>
+</section>
+<section>
+<h2>الشاشات لكل دور</h2>
+<table><thead><tr><th>الدور</th><th>الشاشات</th><th>النتيجة</th></tr></thead><tbody><tr><td>مسؤول المنشأة (Facility Admin)</td><td>لوحة المدير، أوامر الشغل، الصيانة الوقائية، الإشعارات، الفرق، المواقع، الأصول، الكتالوج، المخزون، تقارير الرصيد، المشتريات، الموردون، إعدادات المنشأة، الفروع، المستخدمون، الأدوار، سجل التدقيق</td><td class="num">17/17</td></tr>
