@@ -44,8 +44,8 @@
       '<span class="tag" id="ai-model-used"></span>' +
       '<a class="fbtn" href="ai-prompts.html">البروميتات المحفوظة</a></div>' +
       '<div class="note" id="ai-msg" hidden></div>' +
-      '<pre id="ai-out" class="ptext" hidden style="white-space:pre-wrap;font-size:13.5px;line-height:1.9;margin:8px 0 0"></pre>' +
-      '<div class="aitools" id="ai-actions" hidden><button class="fbtn" data-ai="copy">انسخ الناتج</button>' +
+      '<pre id="ai-out" class="ptext" style="display:none;white-space:pre-wrap;font-size:13.5px;line-height:1.9;margin:8px 0 0"></pre>' +
+      '<div class="aitools" id="ai-actions" style="display:none"><button class="fbtn" data-ai="copy">انسخ الناتج</button>' +
       '<button class="fbtn" data-ai="keep">احفظ في صفحة البروميتات</button></div>';
     var host = document.querySelector('section') || document.body;
     host.appendChild(box);
@@ -115,7 +115,7 @@
       setState('المفتاح شغال · ' + ids.length + ' موديل متاح', 'done');
       msg('المفتاح اتقبل من Groq. الموديلات اتحدثت — اختار الموديل اللي عايزه.', false);
     }).catch(function (e) {
-      setState('المفتاح مرفوض', 'miss'); msg(explain(e), true);
+      setState(e.kind === 'nokey' ? 'مفيش مفتاح' : 'المفتاح مرفوض', 'miss'); msg(explain(e), true);
     });
   }
   function sysPrompt(kind) {
@@ -136,7 +136,7 @@
       ? 'البند/الحالة: ' + id + '\n\n' + ctx + '\n\nاكتب بروميت اختبار Playwright جاهز للنسخ.\nبيانات الديمو: ' + BASE + ' · ' + DEMO
       : 'البند: ' + id + '\n\n' + ctx + '\n\nراجع منطق البند زي ما هو مكتوب.');
     var out = document.getElementById('ai-out');
-    out.hidden = false; out.textContent = 'بفكر…';
+    out.style.display = 'block'; out.textContent = 'بفكر…';
     msg('بستنى رد Groq…', false);
     call('/chat/completions', {
       method: 'POST',
@@ -144,13 +144,13 @@
     }).then(function (j) {
       var text = (j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
       out.textContent = text || 'Groq رجّع رد فاضي.';
-      document.getElementById('ai-actions').hidden = false;
+      document.getElementById('ai-actions').style.display = 'flex';
       window.__aiLast = { id: id, kind: kind, model: model, text: text, ts: new Date().toISOString() };
       msg('تم · الموديل: ' + ((j && j.model) || model), false);
       setState('آخر رد: ' + ((j && j.model) || model), 'done');
     }).catch(function (e) {
       out.textContent = '';
-      document.getElementById('ai-actions').hidden = true;
+      document.getElementById('ai-actions').style.display = 'none';
       msg(explain(e), true);
       setState('الطلب فشل', 'miss');
     });
