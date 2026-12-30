@@ -148,7 +148,9 @@
   }
 
   /* ---- «صفحة البند» link on every requirement row/card in every view mode ---- */
+  var PUBLISHED = new Set(["FR-AM-01", "FR-AM-02", "FR-AM-03", "FR-AM-04", "FR-AM-05", "FR-AM-06", "FR-AM-07", "FR-AM-08", "FR-AM-09", "FR-AM-10", "FR-AM-11", "FR-AM-12", "FR-AM-13", "FR-AM-14", "FR-AM-15", "FR-AM-16", "FR-AM-17", "FR-AM-18", "FR-AM-19", "FR-AM-20", "FR-AM-21", "FR-AM-22", "FR-AM-23", "FR-AM-24", "FR-AM-25", "FR-AM-26", "FR-AM-27", "FR-AM-28", "FR-AM-29", "FR-AM-30", "FR-AM-31", "FR-AM-32", "FR-AM-33", "FR-AM-34", "FR-AM-35", "FR-AM-36", "FR-AM-37", "FR-AUD-001", "FR-AUD-002", "FR-AUD-003", "FR-AUD-004", "FR-AUD-005", "FR-CAT-01", "FR-CAT-02", "FR-CAT-03", "FR-CAT-04", "FR-CAT-05", "FR-CAT-06", "FR-DSH-001", "FR-DSH-002", "FR-DSH-003", "FR-DSH-004", "FR-DSH-005", "FR-DSH-006", "FR-DSH-007", "FR-DSH-008", "FR-DSH-009", "FR-DSH-010", "FR-DSH-011", "FR-INV-001", "FR-INV-002", "FR-INV-003", "FR-INV-004", "FR-INV-005", "FR-INV-006", "FR-INV-007", "FR-INV-008", "FR-INV-009", "FR-INV-010", "FR-INV-011", "FR-INV-012", "FR-INV-013", "FR-INV-014", "FR-INV-015", "FR-INV-016", "FR-INV-017", "FR-INV-018", "FR-INV-019", "FR-INV-020", "FR-INV-021", "FR-INV-022", "FR-INV-023", "FR-INV-024", "FR-INV-025", "FR-INV-026", "FR-INV-027", "FR-INV-028", "FR-INV-029", "FR-INV-030", "FR-INV-031", "FR-INV-032", "FR-INV-033", "FR-INV-034", "FR-INV-035", "FR-INV-036", "FR-INV-037", "FR-INV-038", "FR-INV-039", "FR-INV-040", "FR-INV-041", "FR-INV-042", "FR-INV-043", "FR-INV-044", "FR-INV-045", "FR-INV-046", "FR-INV-047", "FR-INV-048", "FR-INV-049", "FR-INV-050", "FR-INV-051", "FR-INV-052", "FR-INV-053", "FR-INV-054", "FR-INV-055", "FR-INV-056", "FR-INV-057", "FR-INV-058", "FR-INV-059", "FR-INV-060", "FR-INV-061", "FR-INV-062", "FR-INV-063", "FR-INV-064", "FR-INV-065", "FR-INV-066", "FR-INV-067", "FR-INV-068", "FR-LOC-001", "FR-LOC-002", "FR-LOC-003", "FR-LOC-004", "FR-LOC-005", "FR-LOC-006", "FR-LOC-007", "FR-LOC-008", "FR-LOC-009", "FR-LOC-010", "FR-LOC-011", "FR-LOC-012", "FR-LOC-013", "FR-LOC-014", "FR-LOC-015", "FR-LOC-016", "FR-LOC-017", "FR-NTF-001", "FR-NTF-002", "FR-NTF-003", "FR-NTF-004", "FR-NTF-005", "FR-PLT-001", "FR-PLT-002", "FR-PLT-003", "FR-PLT-004", "FR-PLT-005", "FR-PLT-006", "FR-PLT-007", "FR-PLT-008", "FR-PLT-009", "FR-PLT-010", "FR-PLT-011", "FR-PLT-012", "FR-PLT-013", "FR-PLT-014", "FR-PLT-015", "FR-PM-001", "FR-PM-002", "FR-PM-003", "FR-PM-004", "FR-PM-005", "FR-PM-006", "FR-PM-007", "FR-PM-008", "FR-PM-009", "FR-PM-010", "FR-PM-011", "FR-PM-012", "FR-PM-013", "FR-PM-014", "FR-PM-015", "FR-PM-016", "FR-PM-017", "FR-PM-018", "FR-PM-019", "FR-PM-020", "FR-PM-021", "FR-PM-022", "FR-PM-023", "FR-PM-024", "FR-PM-025", "FR-PM-026", "FR-PRC-001", "FR-PRC-002", "FR-PRC-003", "FR-PRC-004", "FR-PRC-005", "FR-PRC-006", "FR-PRC-007", "FR-PRC-008", "FR-PRC-009", "FR-PRC-010", "FR-PRC-011", "FR-PRC-012", "FR-SUP-001", "FR-SUP-002", "FR-SUP-003", "FR-SUP-004", "FR-SUP-005", "FR-SUP-006", "FR-SUP-007", "FR-SUP-008", "FR-SUP-009", "FR-SUP-010", "FR-SUP-011", "FR-SUP-012", "FR-TEM-001", "FR-TEM-002", "FR-TEM-003", "FR-TEM-004", "FR-TEM-005", "FR-TEM-006", "FR-TEM-007", "FR-TEM-008", "FR-TEM-009", "FR-TEM-010", "FR-TEM-011", "FR-TEM-012", "FR-TEM-013", "FR-TEM-014", "FR-TEM-015", "FR-TEM-016", "FR-UAM-001", "FR-UAM-002", "FR-UAM-003", "FR-UAM-004", "FR-UAM-005", "FR-UAM-006", "FR-UAM-007", "FR-UAM-008", "FR-UAM-009", "FR-UPR-001", "FR-UPR-002", "FR-UPR-003", "FR-UPR-004", "FR-WM-01", "FR-WM-02", "FR-WM-03", "FR-WM-04", "FR-WM-05", "FR-WM-06", "FR-WM-07", "FR-WM-08", "FR-WM-09", "FR-WM-10", "FR-WM-11", "FR-WM-12", "FR-WM-13", "FR-WM-14", "FR-WM-15", "FR-WM-16", "FR-WM-17", "FR-WM-18", "FR-WM-19", "FR-WM-20", "FR-WM-21", "FR-WM-22", "FR-WM-23", "FR-WM-24"]);
   function mkLink(id) {
+    if (!PUBLISHED.has(id)) return null;
     var a = document.createElement('a');
     a.className = 'plink';
     a.href = 'req-' + id + '.html';
@@ -163,14 +165,15 @@
       if (cards[i].querySelector('a.plink')) continue;
       id = cards[i].id.slice(5);
       var hd = cards[i].querySelector('.rhead');
-      if (hd) hd.appendChild(mkLink(id)); else cards[i].appendChild(mkLink(id));
+      var L1 = mkLink(id); if (!L1) continue;
+      if (hd) hd.appendChild(L1); else cards[i].appendChild(L1);
     }
     var rows = document.querySelectorAll('.drow');
     for (i = 0; i < rows.length; i++) {
       if (rows[i].querySelector('a.plink')) continue;
       var mo = rows[i].querySelector('.mono');
       if (!mo) continue;
-      rows[i].appendChild(mkLink(mo.textContent.trim()));
+      var L2 = mkLink(mo.textContent.trim()); if (L2) rows[i].appendChild(L2);
     }
     var ones = document.querySelectorAll('.one');
     for (i = 0; i < ones.length; i++) {
@@ -178,7 +181,7 @@
       var mo2 = ones[i].querySelector('.rhead .mono');
       var nav = ones[i].querySelector('.onenav');
       if (!mo2 || !nav) continue;
-      nav.insertBefore(mkLink(mo2.textContent.trim()), nav.firstChild);
+      var L3 = mkLink(mo2.textContent.trim()); if (L3) nav.insertBefore(L3, nav.firstChild);
     }
   }
   window.__addItemLinks = addItemLinks;
