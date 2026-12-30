@@ -378,7 +378,7 @@
 
 /* ---- build stamp so a stale cached page is obvious ---- */
 (function () {
-  var BUILD = 'v14 · 30 ديسمبر 2026';
+  var BUILD = 'v15 · 30 ديسمبر 2026';
   window.__QA_BUILD = BUILD;
   function stamp() {
     var h = document.querySelector('header.hero');
@@ -391,4 +391,61 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stamp); else stamp();
   setTimeout(stamp, 1200);
+})();
+
+/* ---- nav link + progress strip on every page, and the context-menu layer ---- */
+(function () {
+  function ensureNav() {
+    var nav = document.querySelector('nav.tabs');
+    if (!nav || nav.querySelector('a[href="catalog.html"]')) return;
+    var a = document.createElement('a');
+    a.href = 'catalog.html'; a.textContent = 'الفهرس';
+    var first = nav.querySelector('a');
+    if (first) nav.insertBefore(a, first.nextSibling); else nav.appendChild(a);
+  }
+  function draw(stats) {
+    var hero = document.querySelector('header.hero');
+    if (!hero || document.getElementById('qa-progress')) return;
+    var box = document.createElement('div');
+    box.id = 'qa-progress';
+    box.style.cssText = 'margin-top:10px;background:#0a1a2b;border:1px solid #1c2c44;border-radius:12px;padding:10px 12px';
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">' +
+        '<b style="font-size:14px">نسبة الاكتمال: ' + stats.done + ' من ' + stats.total + ' بند = ' + stats.pct + '%</b>' +
+        '<a href="catalog.html" style="font-size:12.5px">الفهرس وقوايم الاكتمال ›</a>' +
+      '</div>' +
+      '<div style="background:#071322;border:1px solid #1c2c44;border-radius:99px;height:14px;overflow:hidden;margin:7px 0 5px">' +
+        '<span style="display:block;height:100%;width:' + stats.pct + '%;background:linear-gradient(90deg,#2ecc8f,#4d8dff)"></span>' +
+      '</div>' +
+      '<div style="font-size:12px;opacity:.8">داخل النطاق: ' + stats.ins_done + ' من ' + stats.ins_total + ' = ' + stats.ins_pct +
+        '% · المكتمل = البند اللي حكمه «منفّذ» · <a href="catalog.html">التعريف والأرقام بالموديول</a></div>';
+    hero.appendChild(box);
+  }
+  function fromData() {
+    var d = window.DATA;
+    if (!d || !d.length) return null;
+    var C = { 'منفّذ': 1, 'مشتق: منفّذ': 1 }, I = { 'منفّذ': 1, 'مشتق: منفّذ': 1, 'جزئي': 1, 'مشتق: جزئي': 1, 'مفقود': 1, 'مشتق: مفقود': 1, 'مرجّح': 1 };
+    var done = 0, ins = 0, insDone = 0;
+    d.forEach(function (r) { if (C[r.verdict]) done++; if (I[r.verdict]) { ins++; if (C[r.verdict]) insDone++; } });
+    return { total: d.length, done: done, pct: Math.round(done * 1000 / d.length) / 10, ins_total: ins, ins_done: insDone, ins_pct: Math.round(insDone * 1000 / (ins || 1)) / 10 };
+  }
+  function boot() {
+    ensureNav();
+    var st = fromData();
+    if (st) { draw(st); return; }
+    if (window.QASTATS) { draw(window.QASTATS); return; }
+    var sc = document.createElement('script');
+    sc.src = 'stats.js';
+    sc.onload = function () { if (window.QASTATS) draw(window.QASTATS); };
+    document.head.appendChild(sc);
+  }
+  function loadCtx() {
+    if (document.querySelector('script[src="ctxmenu.js"]')) return;
+    var sc = document.createElement('script');
+    sc.src = 'ctxmenu.js'; sc.async = true;
+    document.head.appendChild(sc);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(); loadCtx(); });
+  else { boot(); loadCtx(); }
+  setTimeout(boot, 1500);
 })();
