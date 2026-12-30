@@ -146,9 +146,46 @@
     q.dataset.md = '1';
     q.classList.add('qmd');
   }
+
+  /* ---- «صفحة البند» link on every requirement row/card in every view mode ---- */
+  function mkLink(id) {
+    var a = document.createElement('a');
+    a.className = 'plink';
+    a.href = 'req-' + id + '.html';
+    a.textContent = 'صفحة البند ›';
+    a.onclick = function (ev) { ev.stopPropagation(); };
+    return a;
+  }
+  function addItemLinks() {
+    var i, a, id;
+    var cards = document.querySelectorAll('.req[id^="item-"]');
+    for (i = 0; i < cards.length; i++) {
+      if (cards[i].querySelector('a.plink')) continue;
+      id = cards[i].id.slice(5);
+      var hd = cards[i].querySelector('.rhead');
+      if (hd) hd.appendChild(mkLink(id)); else cards[i].appendChild(mkLink(id));
+    }
+    var rows = document.querySelectorAll('.drow');
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].querySelector('a.plink')) continue;
+      var mo = rows[i].querySelector('.mono');
+      if (!mo) continue;
+      rows[i].appendChild(mkLink(mo.textContent.trim()));
+    }
+    var ones = document.querySelectorAll('.one');
+    for (i = 0; i < ones.length; i++) {
+      if (ones[i].querySelector('a.plink')) continue;
+      var mo2 = ones[i].querySelector('.rhead .mono');
+      var nav = ones[i].querySelector('.onenav');
+      if (!mo2 || !nav) continue;
+      nav.insertBefore(mkLink(mo2.textContent.trim()), nav.firstChild);
+    }
+  }
+  window.__addItemLinks = addItemLinks;
   function sweep() {
     var list = document.querySelectorAll('.qtext[data-full]');
     for (var i = 0; i < list.length; i++) renderQ(list[i]);
+    try { addItemLinks(); } catch (e) {}
   }
   var pending = false;
   function schedule() {
@@ -179,7 +216,9 @@
     '.qtext.qmd code{background:#0a1a2b;border:1px solid #1c2c44;border-radius:4px;padding:0 4px;font-size:.92em;direction:ltr;display:inline-block}' +
     '.qtext.qmd .mdpre{background:#0a1a2b;border:1px solid #1c2c44;border-radius:8px;padding:8px;overflow:auto;white-space:pre-wrap;direction:ltr;text-align:left}' +
     '.qtext.qmd strong{color:#fff}' +
-    '.qtext.qmd .mdh{font-weight:700;color:#fff;margin:.4em 0}';
+    '.qtext.qmd .mdh{font-weight:700;color:#fff;margin:.4em 0}' +
+    '.plink{display:inline-block;margin:4px 8px;padding:2px 10px;border:1px solid #2f6fd0;border-radius:99px;font-size:12.5px;color:#8fb6ff;text-decoration:none;white-space:nowrap}' +
+    '.plink:hover{background:#132c4f}';
   document.head.appendChild(st);
   function start() {
     sweep();

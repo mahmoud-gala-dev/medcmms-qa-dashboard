@@ -1,0 +1,41 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FR-AUD-004 — MED CMMS QA</title><link rel="stylesheet" href="site.css"></head><body><div class="wrap">
+<header class="hero"><h1><span class="mono">FR-AUD-004</span> <span class="chip part">جزئي</span></h1>
+<div class="sub">BRD v0.3 · 10.15 سجل التدقيق (AUD) · سجل التدقيق · FR</div>
+<nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html">القرارات</a><a href="cases.html">٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="gaps.html">الفجوات</a></nav></header>
+<section>
+<div class="qblock"><div class="qlab"><span>نص البند من الملف</span>
+<button class="fbtn" onclick="cp(this)">نسخ</button></div>
+<div class="qtext" data-full="تاريخ ثابت للحالات والموافقات">تاريخ ثابت للحالات والموافقات</div>
+<div class="qsrc">BRD v0.3 · القسم 10.15 سجل التدقيق (AUD) · وسم الملف: معتمد</div></div>
+
+<div class="grp"><h3>القرار: جزئي</h3><p class="q">فيه جزء من المطلوب في الكود بس مش كامل — ناقص واجهة، أو صلاحية، أو اختبار، أو البيانات اللي تثبته.</p></div>
+
+<div class="kpis"><div class="kpi"><div class="l">النوع</div><div class="n" style="font-size:15px">FR</div></div><div class="kpi"><div class="l">الموديول</div><div class="n" style="font-size:15px">سجل التدقيق</div></div><div class="kpi"><div class="l">الأولوية</div><div class="n" style="font-size:15px">متوسط</div></div><div class="kpi"><div class="l">الأدوار</div><div class="n" style="font-size:15px">عام</div></div><div class="kpi"><div class="l">الملف</div><div class="n" style="font-size:15px">BRD v0.3</div></div><div class="kpi"><div class="l">القسم</div><div class="n" style="font-size:15px">10.15 سجل التدقيق (AUD)</div></div><div class="kpi"><div class="l">وسم الملف</div><div class="n" style="font-size:15px">معتمد</div></div><div class="kpi"><div class="l">ملفات الكود</div><div class="n" style="font-size:15px">2 ملف</div></div></div>
+
+<div class="grp"><h3>الوضع في الكود دلوقتي</h3><p class="q"><b>ملفات موجودة:</b></p><ul><li class="mono" style="font-size:13px">apps/api/src/audit/audit.controller.ts</li><li class="mono" style="font-size:13px">db/prisma/migrations/20261202000000_m0_rls_foundation/migration.sql</li></ul><p class="q"><b>الفجوة:</b> السجل يعرض أحداث الجلسة (دخول، تحقق ثنائي، وقت عمل، تصحيح)؛ تغطية كل أنواع الأحداث والتصدير غير مراجعة.</p></div>
+
+<div class="grp"><h3>حالات الاختبار المرتبطة</h3><p class="q">مفيش حالة اختبار مربوطة بالبند ده.</p></div>
+
+<div class="grp"><h3>بروميت الإصلاح للبند ده</h3><div class="entry" data-prompt="المتطلب: FR-AUD-004 — الحالة: جزئي
+نص البند من الملف (BRD v0.3 · القسم 10.15 سجل التدقيق (AUD) · وسم الملف: معتمد):
+&quot;تاريخ ثابت للحالات والموافقات&quot;
+الوضع في الكود: ملفات موجودة: apps/api/src/audit/audit.controller.ts, db/prisma/migrations/20261202000000_m0_rls_foundation/migration.sql (عدد الملفات: 2).
+الفجوة: السجل يعرض أحداث الجلسة (دخول، تحقق ثنائي، وقت عمل، تصحيح)؛ تغطية كل أنواع الأحداث والتصدير غير مراجعة.
+المطلوب: نفّذ البند كما هو منصوص في الملف، غطِّ الحالات السلبية والصلاحيات, وأضف اختبارًا يثبت السلوك."><div class="qlab"><span>جاهز للنسخ</span><button class="fbtn" onclick="cpe(this)">انسخ بروميت البند</button></div><pre class="ptext" style="white-space:pre-wrap;font-size:13.5px;line-height:1.9;margin:0">المتطلب: FR-AUD-004 — الحالة: جزئي
+نص البند من الملف (BRD v0.3 · القسم 10.15 سجل التدقيق (AUD) · وسم الملف: معتمد):
+&quot;تاريخ ثابت للحالات والموافقات&quot;
+الوضع في الكود: ملفات موجودة: apps/api/src/audit/audit.controller.ts, db/prisma/migrations/20261202000000_m0_rls_foundation/migration.sql (عدد الملفات: 2).
+الفجوة: السجل يعرض أحداث الجلسة (دخول، تحقق ثنائي، وقت عمل، تصحيح)؛ تغطية كل أنواع الأحداث والتصدير غير مراجعة.
+المطلوب: نفّذ البند كما هو منصوص في الملف، غطِّ الحالات السلبية والصلاحيات, وأضف اختبارًا يثبت السلوك.</pre></div></div>
+
+<div class="notehost" data-id="FR-AUD-004" data-always="1"></div>
+
+<div class="onenav"><a class="fbtn" href="req-FR-AUD-003.html">‹ السابق</a><span class="pos">FR-AUD-004 — 326 من 452</span><a class="fbtn" href="req-FR-AUD-005.html">التالي ›</a><a class="fbtn" href="requirements.html">كل البنود</a></div>
+</section></div>
+<script src="notes.js"></script>
+<script>window.PROMPTS={"FR-AUD-004": "المتطلب: FR-AUD-004 — الحالة: جزئي\nنص البند من الملف (BRD v0.3 · القسم 10.15 سجل التدقيق (AUD) · وسم الملف: معتمد):\n\"تاريخ ثابت للحالات والموافقات\"\nالوضع في الكود: ملفات موجودة: apps/api/src/audit/audit.controller.ts, db/prisma/migrations/20261202000000_m0_rls_foundation/migration.sql (عدد الملفات: 2).\nالفجوة: السجل يعرض أحداث الجلسة (دخول، تحقق ثنائي، وقت عمل، تصحيح)؛ تغطية كل أنواع الأحداث والتصدير غير مراجعة.\nالمطلوب: نفّذ البند كما هو منصوص في الملف، غطِّ الحالات السلبية والصلاحيات, وأضف اختبارًا يثبت السلوك."};window.PROMPT_OF=function(id){return window.PROMPTS[id]||''};
+document.addEventListener('DOMContentLoaded',function(){try{mountNotes(document);refreshCounts();}catch(err){}});</script>
+<script src="copy.js"></script>
+</body></html>
