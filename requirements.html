@@ -197,9 +197,10 @@ function renderTable(rows){
 }
 function togRow(i){const e=document.getElementById('db'+i);e.hidden=!e.hidden}
 function renderCards(rows){return rows.map(r=>'<div class="req" id="item-'+r.id+'">'+head(r)+qblock(r,false)+nh(r.id)+'</div>').join('')}
+function mlabel(m){return /^\d+$/.test(m)?'قواعد وحسابات (BRD §9.2)':m}
 function renderGroups(rows){
- const by={};rows.forEach(r=>{(by[r.module]=by[r.module]||[]).push(r)});
- const open=localStorage.getItem('reqgrp')==='1';
+ const by={};rows.forEach(r=>{const k=mlabel(r.module);(by[k]=by[k]||[]).push(r)});
+ const open=true;
  return Object.keys(by).sort().map(m=>{
   const a=by[m],c={};a.forEach(r=>c[r.verdict]=(c[r.verdict]||0)+1);
   const counts=Object.keys(c).map(k=>k+' '+c[k]).join(' · ');
