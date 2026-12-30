@@ -375,3 +375,20 @@
   sc.src = 'sync.js'; sc.async = true;
   document.head.appendChild(sc);
 })();
+
+/* ---- build stamp so a stale cached page is obvious ---- */
+(function () {
+  var BUILD = 'v14 · 30 ديسمبر 2026';
+  window.__QA_BUILD = BUILD;
+  function stamp() {
+    var h = document.querySelector('header.hero');
+    if (!h || document.getElementById('build-stamp')) return;
+    var el = document.createElement('div');
+    el.id = 'build-stamp';
+    el.style.cssText = 'margin-top:6px;font-size:11.5px;opacity:.65';
+    el.textContent = 'نسخة الداشبورد: ' + BUILD;
+    h.appendChild(el);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stamp); else stamp();
+  setTimeout(stamp, 1200);
+})();
