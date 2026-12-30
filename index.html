@@ -1,162 +1,92 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MED CMMS — مراجعة QA شاملة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MED CMMS — مراجعة QA تفصيلية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07111f;--card:#0d1b2e;--ink:#e8eef7;--ink2:#9fb0c7;--line:#1c2c44;--accent:#4d8dff;--ok:#2ecc8f;--warn:#f0b429;--bad:#ff5f56;}
+:root{--bg:#07111f;--card:#0d1b2e;--ink:#e8eef7;--ink2:#9fb0c7;--line:#1c2c44;--accent:#4d8dff;--ok:#2ecc8f;--warn:#f0b429;--bad:#ff5f56}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Readex Pro",system-ui,sans-serif;line-height:1.7}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
-header.hero{background:linear-gradient(135deg,#0b2a55,#07111f 70%);border:1px solid var(--line);border-radius:20px;padding:28px}
-h1{margin:0 0 6px;font-size:30px;font-weight:800}
-.sub{color:var(--ink2);font-size:15px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.kpi .n{font-size:34px;font-weight:800;color:var(--accent)}
-.kpi .l{color:var(--ink2);font-size:14px;margin-top:4px}
-section{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-h2{margin:0 0 14px;font-size:20px}
-p{color:#cfdaea;margin:0 0 12px}
-.brow{display:flex;align-items:center;gap:12px;margin-top:10px}
-.bname{min-width:170px;font-weight:600}
-.btrack{flex:1;height:10px;background:#122238;border-radius:99px;overflow:hidden}
-.bfill{display:block;height:100%;background:linear-gradient(90deg,#2f6fd0,#4d8dff);border-radius:99px}
-.bval{width:52px;text-align:left;color:var(--ok);font-weight:700}
-.bnote{color:#7f93ad;font-size:12.5px;margin:0 0 8px}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--ink2);font-weight:600;font-size:13px}
-.num{color:var(--ok);font-weight:700;white-space:nowrap}
-.mono{font-family:ui-monospace,monospace;color:#8fb6ff;font-size:13px}
-.exp{color:#9fb0c7;font-size:13px} .act{color:#c9d7ea;font-size:13px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Readex Pro",system-ui,sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+a{color:#8fb6ff}
+header.hero{background:linear-gradient(135deg,#0b2a55,#07111f 70%);border:1px solid var(--line);border-radius:20px;padding:26px}
+h1{margin:0 0 6px;font-size:28px;font-weight:800}
+.sub{color:var(--ink2);font-size:14.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi .n{font-size:32px;font-weight:800;color:var(--accent)}
+.kpi .l{color:var(--ink2);font-size:13.5px;margin-top:2px}
+section{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+h2{margin:0 0 12px;font-size:19px}
+p{color:#cfdaea;margin:0 0 10px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+nav.tabs a{background:#0f2138;border:1px solid var(--line);border-radius:99px;padding:6px 14px;text-decoration:none;font-size:14px}
+nav.tabs a[aria-current]{background:#1b3a66;border-color:#2f6fd0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink2);font-size:13px}
 .chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap}
-.chip.pass{background:rgba(46,204,143,.15);color:var(--ok)}
-.chip.partial{background:rgba(240,180,41,.15);color:var(--warn)}
-.chip.blocked{background:rgba(77,141,255,.15);color:#8fb6ff}
-.chip.fail{background:rgba(255,95,86,.15);color:var(--bad)}
-.chip.untested{background:rgba(159,176,199,.15);color:var(--ink2)}
-.defect{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#0a1626}
-.dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.defect p{margin:8px 0 0;color:#bccbdd;font-size:14px}
-ul{margin:0;padding-inline-start:20px;color:#cfdaea}
-footer{color:#6f8299;font-size:13px;margin-top:26px;text-align:center}
-@media(max-width:640px){h1{font-size:23px}.bname{min-width:110px;font-size:13.5px}.kpi .n{font-size:28px}table{font-size:13px}}
-</style>
-</head>
-<body><div class="wrap">
-<header class="hero">
-<h1>MED CMMS — مراجعة QA شاملة</h1>
-<div class="sub">الكود <span class="mono">824a1c06</span> · 29 ديسمبر 2026 · الموقع اللايف 30 ديسمبر 2026 · مقابل BRD v0.3</div>
-<div class="kpis">
+.yes{background:rgba(46,204,143,.15);color:var(--ok)}.part{background:rgba(240,180,41,.15);color:var(--warn)}.no{background:rgba(255,95,86,.15);color:var(--bad)}.blk{background:rgba(159,176,199,.15);color:var(--ink2)}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px;background:#0a1626}
+.chead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.mono{font-family:ui-monospace,monospace;color:#8fb6ff;font-size:13px}
+.refs{font-size:12.5px;color:#7f93ad;margin-bottom:10px}
+.refs b{color:#a8bdd6}
+img.shot{width:100%;border-radius:12px;border:1px solid var(--line);margin:10px 0;display:block}
+pre{background:#08111e;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.65;color:#c9d7ea;font-family:ui-monospace,monospace;direction:ltr;text-align:left}
+.lbl{font-size:13px;color:var(--ink2);margin-top:10px}
+.brow{display:flex;align-items:center;gap:12px;margin-top:10px}
+.bname{min-width:165px;font-weight:600;font-size:14px}
+.btrack{flex:1;height:9px;background:#122238;border-radius:99px;overflow:hidden}
+.bfill{display:block;height:100%;background:linear-gradient(90deg,#2f6fd0,#4d8dff)}
+.bval{width:48px;color:var(--ok);font-weight:700;font-size:13.5px}
+.bnote{color:#7f93ad;font-size:12px;margin:0 0 6px}
+footer{color:#6f8299;font-size:12.5px;margin-top:24px;text-align:center}
+@media(max-width:640px){h1{font-size:22px}.bname{min-width:100px;font-size:13px}table{font-size:12.5px}}
+</style></head><body><div class="wrap">
+<header class="hero"><h1>MED CMMS — مراجعة QA تفصيلية</h1><div class="sub">الكود <span class="mono">824a1c06</span> · 29 ديسمبر 2026 · الموقع اللايف 30 ديسمبر 2026 · مقابل BRD v0.3 وUser Stories v0.3</div>
+<nav class="tabs"><a href="index.html" aria-current=page>الخلاصة</a><a href="cases-1.html">حالات ١–٨</a><a href="cases-2.html">حالات ٩–١٦</a><a href="cases-3.html">حالات ١٧–٢٤</a><a href="gaps.html">الفجوات والبروميت</a></nav></header>
+<section><h2>الأرقام</h2><div class="kpis">
 <div class="kpi"><div class="n">70%</div><div class="l">نسبة التنفيذ — 258 متطلب في النطاق</div></div>
-<div class="kpi"><div class="n">72%</div><div class="l">جاهزية الموقع من 100</div></div>
-<div class="kpi"><div class="n">24</div><div class="l">حالة اختبار — ناجح 12 · جزئي 5 · محجوب 5 · فاشل 1 · غير مختبر 1</div></div>
-<div class="kpi"><div class="n">553</div><div class="l">نداء API لايف على 7 أدوار · صفر أخطاء 500</div></div>
-</div>
-</header>
-<section>
-<h2>الخلاصة</h2>
-<p>النظام مبني بنسبة كبيرة وشغال فعليًا على الموقع، لكن عيب واحد بيوقف دورة العمل الأساسية (إسناد طلب صيانة)، وبيانات الديمو ناقصة بتخلي أرقام لوحات المتابعة مضللة.</p>
-</section>
-<section>
-<h2>كيف حسبت النسبة</h2>
-<p>كل متطلب في BRD v0.3 اتقاس بثلاث طبقات أدلة: ذكر رقم المتطلب في الكود والاختبارات، وجود الشاشة أو النقطة على الموقع اللايف، وقراءة كود الموديول. المتطلبات الملغية والمستبدلة (FR-AST وFR-WO، 22 متطلب) مستبعدة حسب §18.2. المتطلب اللي ليه دليل في طبقة واحدة اتحسب جزئي، واللي مالوش دليل اتأكد يدويًا قبل ما يتعد مفقود.</p>
-<table><thead><tr><th>التصنيف</th><th>العدد</th><th>المعنى</th></tr></thead><tbody>
-<tr><td>منفّذ ومتتبَّع</td><td class="num">100</td><td>رقم المتطلب في الكود + اختبار أو شاشة (38.8%)</td></tr>
-<tr><td>مرجّح من الكود</td><td class="num">39</td><td>ميزة موجودة بلا تتبع لرقم المتطلب</td></tr>
-<tr><td>جزئي</td><td class="num">113</td><td>دليل في طبقة واحدة (API بدون واجهة أو العكس)</td></tr>
-<tr><td>مفقود</td><td class="num">6</td><td>مفيش دليل بعد التأكيد اليدوي</td></tr>
-</tbody></table>
-</section>
-<section>
-<h2>التنفيذ حسب الموديول</h2>
-      <div class="brow"><span class="bname">الموردون</span><span class="btrack"><span class="bfill" style="width:100%"></span></span><span class="bval">100%</span></div>
-      <div class="bnote">2 متطلب · 2 منفّذ · 0 مرجّح · 0 جزئي · 0 مفقود</div>
-      <div class="brow"><span class="bname">لوحات المتابعة</span><span class="btrack"><span class="bfill" style="width:87%"></span></span><span class="bval">87%</span></div>
-      <div class="bnote">3 متطلب · 2 منفّذ · 1 مرجّح · 0 جزئي · 0 مفقود</div>
-      <div class="brow"><span class="bname">المنصة والمنشآت</span><span class="btrack"><span class="bfill" style="width:84%"></span></span><span class="bval">84%</span></div>
-      <div class="bnote">14 متطلب · 9 منفّذ · 3 مرجّح · 2 جزئي · 0 مفقود</div>
-      <div class="brow"><span class="bname">المستخدمون والصلاحيات</span><span class="btrack"><span class="bfill" style="width:83%"></span></span><span class="bval">83%</span></div>
-      <div class="bnote">9 متطلب · 6 منفّذ · 0 مرجّح · 3 جزئي · 0 مفقود</div>
-      <div class="brow"><span class="bname">الإشعارات</span><span class="btrack"><span class="bfill" style="width:82%"></span></span><span class="bval">82%</span></div>
-      <div class="bnote">5 متطلب · 3 منفّذ · 1 مرجّح · 1 جزئي · 0 مفقود</div>
-      <div class="brow"><span class="bname">أوامر الشغل</span><span class="btrack"><span class="bfill" style="width:79%"></span></span><span class="bval">79%</span></div>
-      <div class="bnote">50 متطلب · 29 منفّذ · 5 مرجّح · 15 جزئي · 1 مفقود</div>
-      <div class="brow"><span class="bname">سجل التدقيق</span><span class="btrack"><span class="bfill" style="width:70%"></span></span><span class="bval">70%</span></div>
-      <div class="bnote">5 متطلب · 2 منفّذ · 0 مرجّح · 3 جزئي · 0 مفقود</div>
-      <div class="brow"><span class="bname">الأصول</span><span class="btrack"><span class="bfill" style="width:67%"></span></span><span class="bval">67%</span></div>
-      <div class="bnote">37 متطلب · 10 منفّذ · 18 مرجّح · 8 جزئي · 1 مفقود</div>
-      <div class="brow"><span class="bname">المخزون وقطع الغيار</span><span class="btrack"><span class="bfill" style="width:65%"></span></span><span class="bval">65%</span></div>
-      <div class="bnote">64 متطلب · 19 منفّذ · 0 مرجّح · 45 جزئي · 0 مفقود</div>
-      <div class="brow"><span class="bname">المواقع ونقل الأصول</span><span class="btrack"><span class="bfill" style="width:65%"></span></span><span class="bval">65%</span></div>
-      <div class="bnote">17 متطلب · 5 منفّذ · 0 مرجّح · 12 جزئي · 0 مفقود</div>
-      <div class="brow"><span class="bname">الصيانة الوقائية</span><span class="btrack"><span class="bfill" style="width:65%"></span></span><span class="bval">65%</span></div>
-      <div class="bnote">26 متطلب · 10 منفّذ · 5 مرجّح · 8 جزئي · 3 مفقود</div>
-      <div class="brow"><span class="bname">الكتالوج</span><span class="btrack"><span class="bfill" style="width:63%"></span></span><span class="bval">63%</span></div>
-      <div class="bnote">6 متطلب · 1 منفّذ · 3 مرجّح · 2 جزئي · 0 مفقود</div>
-      <div class="brow"><span class="bname">فرق الصيانة</span><span class="btrack"><span class="bfill" style="width:58%"></span></span><span class="bval">58%</span></div>
-      <div class="bnote">13 متطلب · 2 منفّذ · 0 مرجّح · 11 جزئي · 0 مفقود</div>
-      <div class="brow"><span class="bname">بوابة مقدّم الطلب</span><span class="btrack"><span class="bfill" style="width:52%"></span></span><span class="bval">52%</span></div>
-      <div class="bnote">4 متطلب · 0 منفّذ · 1 مرجّح · 3 جزئي · 0 مفقود</div>
-      <div class="brow"><span class="bname">المشتريات</span><span class="btrack"><span class="bfill" style="width:40%"></span></span><span class="bval">40%</span></div>
-      <div class="bnote">3 متطلب · 0 منفّذ · 2 مرجّح · 0 جزئي · 1 مفقود</div>
-</section>
-<section>
-<h2>الشاشات لكل دور</h2>
-<table><thead><tr><th>الدور</th><th>الشاشات</th><th>النتيجة</th></tr></thead><tbody><tr><td>مسؤول المنشأة (Facility Admin)</td><td>لوحة المدير، أوامر الشغل، الصيانة الوقائية، الإشعارات، الفرق، المواقع، الأصول، الكتالوج، المخزون، تقارير الرصيد، المشتريات، الموردون، إعدادات المنشأة، الفروع، المستخدمون، الأدوار، سجل التدقيق</td><td class="num">17/17</td></tr>
-<tr><td>مشرف فريق الصيانة</td><td>نفس المحاور بصلاحيات أقل، بدون الإعدادات والفروع</td><td class="num">13/13</td></tr>
-<tr><td>مهندس صيانة طبية</td><td>لوحة الفريق، أوامر الشغل، الصيانة الوقائية، الإشعارات، الفرق، المواقع، الأصول، الكتالوج، المخزون، المشتريات، الموردون</td><td class="num">11/11</td></tr>
-<tr><td>أمين المخزن</td><td>بدون الصيانة الوقائية والفرق</td><td class="num">9/9</td></tr>
-<tr><td>مدير المنشأة</td><td>16 عنصر قائمة، اتغطى 9 منهم</td><td class="num">9/16</td></tr>
-<tr><td>بوابة مقدّم الطلب</td><td>طلباتي، طلب جديد، تبليغات الأعطال، الإشعارات</td><td class="num">4/4</td></tr>
-<tr><td>بوابة المورد</td><td>أوامر الشغل المسندة ومراجعة الزيارة</td><td class="num">1/1</td></tr></tbody></table>
-</section>
-<section>
-<h2>حالات الاختبار (24)</h2>
-<p>ناجح 12 · جزئي 5 · محجوب 5 · فاشل 1 · غير مختبر 1</p>
-<table><thead><tr><th>#</th><th>الحالة والمتوقع/الناتج</th><th>النتيجة</th></tr></thead><tbody><tr><td class="mono">TC-01</td><td><b>دخول البوابات الثلاث + تحقق ثنائي</b><div class="exp">المتوقع: كل بوابة تسجّل دخول منفصل، والحسابات اللي عليها MFA تطلب رمز</div><div class="act">الناتج: ناجح للأدوار السبعة</div></td><td><span class="chip pass">ناجح</span></td></tr>
-<tr><td class="mono">TC-02</td><td><b>عزل المنشآت</b><div class="exp">المتوقع: مستخدم منشأة لا يرى بيانات غيرها</div><div class="act">الناتج: كل النداءات محصورة على demo-hospital (RLS)</div></td><td><span class="chip pass">ناجح</span></td></tr>
-<tr><td class="mono">TC-03</td><td><b>صلاحيات كل دور على كل موديول</b><div class="exp">المتوقع: 403 لما الدور مش عنده الصلاحية</div><div class="act">الناتج: 553 نداء، صفر 500، الرفض مطابق لـ/auth/me</div></td><td><span class="chip pass">ناجح</span></td></tr>
-<tr><td class="mono">TC-04</td><td><b>قوائم الشاشات لكل دور</b><div class="exp">المتوقع: كل دور يشوف عناصره فقط</div><div class="act">الناتج: FA 18، مدير 16، مشرف 15، مهندس 13، مخزن 11، طالب 4، مورد 1</div></td><td><span class="chip pass">ناجح</span></td></tr>
-<tr><td class="mono">TC-05</td><td><b>فتح كل شاشة ورسمها</b><div class="exp">المتوقع: كل شاشة ترسم بعنوانها بدون شاشة بيضاء</div><div class="act">الناتج: 50 شاشة كلها رست</div></td><td><span class="chip pass">ناجح</span></td></tr>
-<tr><td class="mono">TC-06</td><td><b>تسجيل أصل جديد وتفعيله</b><div class="exp">المتوقع: الأصل يتسجل Draft ويتفعل بعد استكمال البيانات</div><div class="act">الناتج: الشاشة موجودة، المسار لم يُنفّذ كامل</div></td><td><span class="chip blocked">محجوب</span></td></tr>
-<tr><td class="mono">TC-07</td><td><b>استيراد أصول من Excel</b><div class="exp">المتوقع: صفوف صحيحة Draft وخاطئة في تقرير</div><div class="act">الناتج: نقاط الاستيراد موجودة، لم يُختبر رفع ملف</div></td><td><span class="chip blocked">محجوب</span></td></tr>
-<tr><td class="mono">TC-08</td><td><b>QR للجهاز</b><div class="exp">المتوقع: QR يتولد عند التفعيل ويثبت مع تغيير الموقع</div><div class="act">الناتج: لم يُختبر بصريًا</div></td><td><span class="chip blocked">محجوب</span></td></tr>
-<tr><td class="mono">TC-09</td><td><b>طلب صيانة من البوابة</b><div class="exp">المتوقع: الطلب يتحول لأمر شغل ويظهر للمشرف</div><div class="act">الناتج: MR-000001 اتعمل وظهر في طابور المشرف</div></td><td><span class="chip pass">ناجح</span></td></tr>
-<tr><td class="mono">TC-10</td><td><b>إسناد الطلب لمهندس</b><div class="exp">المتوقع: المشرف يؤكد الحالة والفئة والمهندس فيتعمل أمر شغل</div><div class="act">الناتج: متوقف لعدم وجود فئات أعطال (F-01)</div></td><td><span class="chip fail">فاشل</span></td></tr>
-<tr><td class="mono">TC-11</td><td><b>إنشاء أمر شغل من استحقاق صيانة وقائية</b><div class="exp">المتوقع: أمر جديد برقم تسلسلي ونوع PM</div><div class="act">الناتج: WO-000025 اتعمل (نوع PM، حالة NEW)، ومحاولة تكرار نفس الاستحقاق رجعت 409 IN_USE</div></td><td><span class="chip pass">ناجح</span></td></tr>
-<tr><td class="mono">TC-12</td><td><b>دورة أمر الشغل (إسناد/بدء/وقت عمل/إكمال/إغلاق)</b><div class="exp">المتوقع: انتقالات مسموحة فقط والقواعد إجبارية</div><div class="act">الناتج: ASSIGNED ← IN_PROGRESS ← تسجيل 46 دقيقة ← COMPLETED. الإغلاق بيطلب نتيجة تشيك ليست (قاعدة صحيحة)</div></td><td><span class="chip pass">ناجح</span></td></tr>
-<tr><td class="mono">TC-13</td><td><b>الصيانة الوقائية المستحقة</b><div class="exp">المتوقع: استحقاقات بتواريخ ومنع جدول ثاني لنفس الأصل</div><div class="act">الناتج: استحقاقات موجودة واتحوّلت لأمر شغل فعلي (WO-000025) بقوالب فحص</div></td><td><span class="chip pass">ناجح</span></td></tr>
-<tr><td class="mono">TC-14</td><td><b>طلب قطع غيار من أمر شغل</b><div class="exp">المتوقع: طلب ← موافقة ← صرف ← خصم من الرصيد</div><div class="act">الناتج: الأرصدة موجودة (9)، المسار لم يُنفّذ</div></td><td><span class="chip blocked">محجوب</span></td></tr>
-<tr><td class="mono">TC-15</td><td><b>استلام مخزون</b><div class="exp">المتوقع: استلام يزوّد الرصيد بالتكلفة</div><div class="act">الناتج: صفر استلامات في الديمو</div></td><td><span class="chip blocked">محجوب</span></td></tr>
-<tr><td class="mono">TC-16</td><td><b>تحويل بين مخازن وجرد</b><div class="exp">المتوقع: التحويل يخصم ويضيف، والجرد يعدّل بموافقة</div><div class="act">الناتج: تحويل واحد وجردان موجودين</div></td><td><span class="chip partial">جزئي</span></td></tr>
-<tr><td class="mono">TC-17</td><td><b>مراجعة إسناد المورد</b><div class="exp">المتوقع: المورد يرى أمره ويقترح زيارة</div><div class="act">الناتج: بوابة المورد فيها أمر واحد بحالة Reviewed</div></td><td><span class="chip partial">جزئي</span></td></tr>
-<tr><td class="mono">TC-18</td><td><b>تصدير تقارير المخزون</b><div class="exp">المتوقع: Excel وPDF حسب الصلاحية</div><div class="act">الناتج: النقاط موجودة وتشتغل</div></td><td><span class="chip pass">ناجح</span></td></tr>
-<tr><td class="mono">TC-19</td><td><b>سجل التدقيق</b><div class="exp">المتوقع: كل تغيير يتسجل بالمنفذ والوقت</div><div class="act">الناتج: الشاشة والنقطة موجودة، التتبع الفعلي لم يُراجع</div></td><td><span class="chip partial">جزئي</span></td></tr>
-<tr><td class="mono">TC-20</td><td><b>الإشعارات</b><div class="exp">المتوقع: إشعار لكل حدث وعدّاد غير مقروء</div><div class="act">الناتج: 93 إشعار، والعدّاد مختلف لكل دور</div></td><td><span class="chip pass">ناجح</span></td></tr>
-<tr><td class="mono">TC-21</td><td><b>إعدادات المنشأة والفروع والمستخدمين والأدوار</b><div class="exp">المتوقع: FA يدير منشأته فقط</div><div class="act">الناتج: الشاشات ترسم، والتعديل لم يُنفّذ</div></td><td><span class="chip partial">جزئي</span></td></tr>
-<tr><td class="mono">TC-22</td><td><b>لوحات المتابعة (مدير/مشرف/مؤشرات)</b><div class="exp">المتوقع: أرقام تحترم الفرع والفريق</div><div class="act">الناتج: أرقام موجودة، لكن 16/16 أمر متأخر ولوحة المهندس أصفار</div></td><td><span class="chip partial">جزئي</span></td></tr>
-<tr><td class="mono">TC-23</td><td><b>دور Platform Super Admin</b><div class="exp">المتوقع: إدارة المنشآت والمؤشرات</div><div class="act">الناتج: مفيش حساب ديمو — لم يُختبر</div></td><td><span class="chip untested">غير مختبر</span></td></tr>
-<tr><td class="mono">TC-24</td><td><b>العربية والإنجليزية RTL/LTR</b><div class="exp">المتوقع: الشاشات تعمل بالاتجاهين</div><div class="act">الناتج: اشتغل الاتنين على البوابات</div></td><td><span class="chip pass">ناجح</span></td></tr></tbody></table>
-</section>
-<section>
-<h2>العيوب</h2>
-<div class="defect"><div class="dhead"><span class="chip fail">عالي</span> <b>فئات الأعطال ميتة</b> <span class="mono">F-01</span></div><p>المسار بيطلب صلاحية workorders.edit والخدمة بتطلب دور FACILITY_ADMIN، ومفيش دور بيجمع الاتنين. النتيجة: الإسناد بيتوقف على أي منشأة جديدة.</p></div>
-<div class="defect"><div class="dhead"><span class="chip partial">متوسط</span> <b>كل أوامر الشغل متأخرة</b> <span class="mono">F-02</span></div><p>16 من 16 أمر مفتوح متأخر عن SLA، ونسبة الاستجابة 54.55% والإغلاق 57.14%.</p></div>
-<div class="defect"><div class="dhead"><span class="chip partial">متوسط</span> <b>بيانات الأصول</b> <span class="mono">F-03</span></div><p>14,688 أصل، 7 فقط مفعّل و14,679 في انتظار التفعيل، وده اللي بيخلي لوحة المهندس أصفار.</p></div>
-<div class="defect"><div class="dhead"><span class="chip pass">منخفض</span> <b>البحث بكود الجهاز</b> <span class="mono">F-04</span></div><p>البحث بـ ICU-01 بيرجع 404 رغم إن الواجهة بتعرض الاسم ده، والصح AST-000001.</p></div>
-</section>
-<section>
-<h2>اللي مش متغطي</h2>
-<ul><li>دور Platform Super Admin: مفيش حساب ديمو ليه، بيتعمل bootstrap بمتغيرات بيئة.</li>
-<li>المسارات الكتابية الكاملة: دورة أمر الشغل من الإنشاء للإغلاق، استلام مخزون، دورة مشتريات، ومراجعة المورد.</li>
-<li>المرفقات ورفع الملفات والتصدير الفعلي للملفات.</li>
-<li>اختبار متصفحات وأجهزة مختلفة، واختبار الحمل والأداء.</li></ul>
-</section>
-<footer>الأرقام من نسخة الكود 824a1c06 (29 ديسمبر 2026) والموقع اللايف في 30 ديسمبر 2026. الاختبار على بيانات الديمو فقط، ومن غير أي تغيير في إعدادات النظام.</footer>
+<div class="kpi"><div class="n">72%</div><div class="l">جاهزية الموقع</div></div>
+<div class="kpi"><div class="n">24</div><div class="l">حالة اختبار: موجود 13 · جزئي 9 · غير موجود 2</div></div>
+<div class="kpi"><div class="n">553</div><div class="l">نداء API لايف على 7 أدوار · صفر أخطاء 500</div></div></div>
+<p>كل حالة اختبار في الصفحات التالية فيها: البند في BRD/User Stories، هل موجود على الموقع (نعم/جزئي/لا) والدليل، صورة من الموقع اللايف، اللي لسه ناقص، وبروميت جاهز للنسخ.</p></section>
+<section><h2>حالة كل حالة اختبار</h2><table><thead><tr><th>#</th><th>الحالة</th><th>على الموقع</th><th>مرجع BRD</th></tr></thead><tbody><tr><td class="mono">TC-01</td><td>دخول البوابات الثلاث والتحقق بخطوتين</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-UAM-001, FR-PLT-011</td></tr>
+<tr><td class="mono">TC-02</td><td>عزل المنشآت (Multi-tenant)</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-PLT-002</td></tr>
+<tr><td class="mono">TC-03</td><td>صلاحيات كل دور على كل موديول (RBAC)</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-UAM-005, FR-UAM-003</td></tr>
+<tr><td class="mono">TC-04</td><td>قوائم الشاشات لكل دور</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-UAM-005</td></tr>
+<tr><td class="mono">TC-05</td><td>فتح كل شاشة ورسمها</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-PLT-011</td></tr>
+<tr><td class="mono">TC-06</td><td>تسجيل أصل جديد وتفعيله</td><td><span class="chip part">جزئي</span></td><td class="mono">FR-AM-01, FR-AM-26</td></tr>
+<tr><td class="mono">TC-07</td><td>استيراد أصول من Excel</td><td><span class="chip part">جزئي</span></td><td class="mono">FR-AM-37</td></tr>
+<tr><td class="mono">TC-08</td><td>QR للجهاز</td><td><span class="chip part">جزئي</span></td><td class="mono">FR-AM-27, FR-AM-06</td></tr>
+<tr><td class="mono">TC-09</td><td>طلب صيانة من بوابة الطلب إلى طابور المشرف</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-UPR-002, FR-WM-08</td></tr>
+<tr><td class="mono">TC-10</td><td>إسناد الطلب لمهندس (FR-WM-08)</td><td><span class="chip part">جزئي</span></td><td class="mono">FR-WM-08, FR-WM-14</td></tr>
+<tr><td class="mono">TC-11</td><td>إنشاء أمر شغل من استحقاق صيانة وقائية</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-PM-013, FR-WM-15</td></tr>
+<tr><td class="mono">TC-12</td><td>دورة أمر الشغل: إسناد ← بدء ← وقت عمل ← إكمال ← إغلاق</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-WM-16, FR-WM-22, FR-WM-39</td></tr>
+<tr><td class="mono">TC-13</td><td>الصيانة الوقائية: الجداول والاستحقاقات والقوالب</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-PM-001, FR-PM-017</td></tr>
+<tr><td class="mono">TC-14</td><td>طلب قطع غيار من أمر شغل</td><td><span class="chip part">جزئي</span></td><td class="mono">FR-INV-035, FR-WM-40</td></tr>
+<tr><td class="mono">TC-15</td><td>استلام مخزون</td><td><span class="chip no">لا</span></td><td class="mono">FR-INV-053</td></tr>
+<tr><td class="mono">TC-16</td><td>تحويل بين مخازن وجرد</td><td><span class="chip part">جزئي</span></td><td class="mono">FR-LOC-010, FR-INV-044</td></tr>
+<tr><td class="mono">TC-17</td><td>بوابة المورد ومراجعة الإسناد</td><td><span class="chip part">جزئي</span></td><td class="mono">FR-SUP-001, FR-SUP-012</td></tr>
+<tr><td class="mono">TC-18</td><td>تصدير تقارير المخزون Excel/PDF</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-DSH-011</td></tr>
+<tr><td class="mono">TC-19</td><td>سجل التدقيق</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-AUD-001, FR-UAM-009</td></tr>
+<tr><td class="mono">TC-20</td><td>الإشعارات</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-NTF-003, FR-NTF-004</td></tr>
+<tr><td class="mono">TC-21</td><td>إعدادات المنشأة والفروع والمستخدمين والأدوار</td><td><span class="chip part">جزئي</span></td><td class="mono">FR-UAM-002, FR-PLT-005</td></tr>
+<tr><td class="mono">TC-22</td><td>لوحات المتابعة (مدير/مشرف/مؤشرات)</td><td><span class="chip part">جزئي</span></td><td class="mono">FR-DSH-010, FR-WM-02</td></tr>
+<tr><td class="mono">TC-23</td><td>دور Platform Super Admin</td><td><span class="chip no">لا</span></td><td class="mono">FR-PLT-003</td></tr>
+<tr><td class="mono">TC-24</td><td>العربية والإنجليزية RTL/LTR</td><td><span class="chip yes">نعم</span></td><td class="mono">FR-PLT-011, FR-PLT-012</td></tr></tbody></table></section>
+<section><h2>التنفيذ حسب الموديول</h2><div class="brow"><span class="bname">الموردون</span><span class="btrack"><span class="bfill" style="width:100%"></span></span><span class="bval">100%</span></div><div class="bnote">2 متطلب · 2 منفّذ · 0 مرجّح · 0 جزئي · 0 مفقود</div>
+<div class="brow"><span class="bname">لوحات المتابعة</span><span class="btrack"><span class="bfill" style="width:87%"></span></span><span class="bval">87%</span></div><div class="bnote">3 متطلب · 2 منفّذ · 1 مرجّح · 0 جزئي · 0 مفقود</div>
+<div class="brow"><span class="bname">المنصة والمنشآت</span><span class="btrack"><span class="bfill" style="width:84%"></span></span><span class="bval">84%</span></div><div class="bnote">14 متطلب · 9 منفّذ · 3 مرجّح · 2 جزئي · 0 مفقود</div>
+<div class="brow"><span class="bname">المستخدمون والصلاحيات</span><span class="btrack"><span class="bfill" style="width:83%"></span></span><span class="bval">83%</span></div><div class="bnote">9 متطلب · 6 منفّذ · 0 مرجّح · 3 جزئي · 0 مفقود</div>
+<div class="brow"><span class="bname">الإشعارات</span><span class="btrack"><span class="bfill" style="width:82%"></span></span><span class="bval">82%</span></div><div class="bnote">5 متطلب · 3 منفّذ · 1 مرجّح · 1 جزئي · 0 مفقود</div>
+<div class="brow"><span class="bname">أوامر الشغل</span><span class="btrack"><span class="bfill" style="width:79%"></span></span><span class="bval">79%</span></div><div class="bnote">50 متطلب · 29 منفّذ · 5 مرجّح · 15 جزئي · 1 مفقود</div>
+<div class="brow"><span class="bname">سجل التدقيق</span><span class="btrack"><span class="bfill" style="width:70%"></span></span><span class="bval">70%</span></div><div class="bnote">5 متطلب · 2 منفّذ · 0 مرجّح · 3 جزئي · 0 مفقود</div>
+<div class="brow"><span class="bname">الأصول</span><span class="btrack"><span class="bfill" style="width:67%"></span></span><span class="bval">67%</span></div><div class="bnote">37 متطلب · 10 منفّذ · 18 مرجّح · 8 جزئي · 1 مفقود</div>
+<div class="brow"><span class="bname">المخزون وقطع الغيار</span><span class="btrack"><span class="bfill" style="width:65%"></span></span><span class="bval">65%</span></div><div class="bnote">64 متطلب · 19 منفّذ · 0 مرجّح · 45 جزئي · 0 مفقود</div>
+<div class="brow"><span class="bname">المواقع ونقل الأصول</span><span class="btrack"><span class="bfill" style="width:65%"></span></span><span class="bval">65%</span></div><div class="bnote">17 متطلب · 5 منفّذ · 0 مرجّح · 12 جزئي · 0 مفقود</div>
+<div class="brow"><span class="bname">الصيانة الوقائية</span><span class="btrack"><span class="bfill" style="width:65%"></span></span><span class="bval">65%</span></div><div class="bnote">26 متطلب · 10 منفّذ · 5 مرجّح · 8 جزئي · 3 مفقود</div>
+<div class="brow"><span class="bname">الكتالوج</span><span class="btrack"><span class="bfill" style="width:63%"></span></span><span class="bval">63%</span></div><div class="bnote">6 متطلب · 1 منفّذ · 3 مرجّح · 2 جزئي · 0 مفقود</div>
+<div class="brow"><span class="bname">فرق الصيانة</span><span class="btrack"><span class="bfill" style="width:58%"></span></span><span class="bval">58%</span></div><div class="bnote">13 متطلب · 2 منفّذ · 0 مرجّح · 11 جزئي · 0 مفقود</div>
+<div class="brow"><span class="bname">بوابة مقدّم الطلب</span><span class="btrack"><span class="bfill" style="width:52%"></span></span><span class="bval">52%</span></div><div class="bnote">4 متطلب · 0 منفّذ · 1 مرجّح · 3 جزئي · 0 مفقود</div>
+<div class="brow"><span class="bname">المشتريات</span><span class="btrack"><span class="bfill" style="width:40%"></span></span><span class="bval">40%</span></div><div class="bnote">3 متطلب · 0 منفّذ · 2 مرجّح · 0 جزئي · 1 مفقود</div></section>
+<footer>الاختبار على بيانات الديمو فقط ومن غير أي تغيير في إعدادات النظام. الصور من الموقع اللايف أثناء الاختبار.</footer>
 </div></body></html>
