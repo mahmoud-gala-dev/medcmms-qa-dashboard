@@ -1,0 +1,180 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TC-10 — إسناد الطلب لمهندس (FR-WM-08)</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--bg:#07111f;--card:#0d1b2e;--ink:#e8eef7;--ink2:#9fb0c7;--line:#1c2c44;--accent:#4d8dff;--ok:#2ecc8f;--warn:#f0b429;--bad:#ff5f56}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Readex Pro",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 14px 64px}
+a{color:#8fb6ff}
+header.hero{background:linear-gradient(135deg,#0b2a55,#07111f 70%);border:1px solid var(--line);border-radius:20px;padding:22px}
+h1{margin:0 0 6px;font-size:26px;font-weight:800}
+.sub{color:var(--ink2);font-size:14px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+nav.tabs a{background:#0f2138;border:1px solid var(--line);border-radius:99px;padding:6px 14px;text-decoration:none;font-size:14px}
+nav.tabs a[aria-current]{background:#1b3a66;border-color:#2f6fd0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi .n{font-size:26px;font-weight:800;color:var(--accent)}
+.kpi .l{color:var(--ink2);font-size:12.5px}
+section{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{margin:0 0 10px;font-size:18px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 14px}
+.filters label{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.filters input,.filters select{width:100%;background:#0a1626;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font-family:inherit;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink2);font-size:12.5px;position:sticky;top:0;background:#0d1b2e;z-index:2}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.done{background:rgba(46,204,143,.15);color:var(--ok)}.part{background:rgba(240,180,41,.15);color:var(--warn)}.miss{background:rgba(255,95,86,.15);color:var(--bad)}.out{background:rgba(159,176,199,.15);color:var(--ink2)}.na{background:rgba(77,141,255,.15);color:var(--accent)}
+.mono{font-family:ui-monospace,monospace;color:#8fb6ff;font-size:12.5px}
+.q{color:#cfdaea}
+.qb{background:#08111e;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;white-space:pre-wrap;font-size:12.5px;color:#c9d7ea}
+.sec{color:#7f93ad;font-size:11.5px}
+details summary{cursor:pointer;color:#8fb6ff;font-size:12.5px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;background:#0a1626}
+.chead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.refs{font-size:12.5px;color:#7f93ad;margin-bottom:8px}
+.refs b{color:#a8bdd6}
+img.shot{width:100%;border-radius:12px;border:1px solid var(--line);margin:10px 0;display:block}
+pre{background:#08111e;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:12.5px;color:#c9d7ea;font-family:ui-monospace,monospace;direction:ltr;text-align:left}
+.lbl{font-size:12.5px;color:var(--ink2);margin-top:10px;font-weight:700}
+ol,ul{margin:6px 0;padding-inline-start:20px}
+.cnt{color:var(--ink2);font-size:13px;margin:4px 0 10px}
+.note{background:#0f2138;border:1px solid #2f6fd0;border-radius:12px;padding:10px 12px;font-size:13px;color:#cfdaea;margin-top:10px}
+
+.req{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:#0a1626}
+.rhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qblock{background:#08111e;border:1px solid #23405f;border-right:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin-top:10px}
+.qblock .qlab{font-size:12.5px;font-weight:800;color:#8fb6ff;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.qblock .qtext{font-size:15.5px;line-height:1.95;color:#e8eef7;white-space:pre-wrap}
+.qblock .qmeta{font-size:12px;color:#7f93ad;margin-top:6px}
+.fbtn{background:#122238;border:1px solid var(--line);color:#8fb6ff;border-radius:8px;padding:2px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+.fbtn:hover{background:#1b3a66}
+.grp{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;background:#0a1626}
+.grp h3{margin:0 0 8px;font-size:16.5px}
+.entry{border-top:1px solid var(--line);padding:12px 0}
+.entry:first-of-type{border-top:0}
+.tag{font-size:11.5px;color:#7f93ad}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px;align-items:center}
+.modes button{background:#0f2138;border:1px solid var(--line);color:#cfdaea;border-radius:99px;padding:6px 14px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.modes button.on{background:#1b3a66;border-color:#2f6fd0;color:#fff;font-weight:700}
+.modes .hint{font-size:12px;color:#7f93ad}
+.dlist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1626}
+.drow{display:grid;grid-template-columns:112px 92px 1fr 86px 58px;gap:8px;align-items:center;padding:5px 8px;border-bottom:1px solid #16273d;font-size:12.5px;cursor:pointer}
+.drow:hover{background:#10203a}
+.drow .dq{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfdaea}
+.drow .dmod{color:#9fb0c7;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .dprio{font-size:11.5px;color:#7f93ad;white-space:nowrap}
+.dblk{padding:10px 12px;background:#08111e;border-bottom:1px solid #16273d}
+@media(max-width:760px){.drow{grid-template-columns:96px 1fr 62px}.drow .dmod,.drow .dprio{display:none}}
+.grp2{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#0a1626;overflow:hidden}
+.grp2 summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#0f2138}
+.grp2 summary .c{font-size:12px;font-weight:600;color:#9fb0c7}
+.grp2 .gin{padding:10px 12px}
+.one{border:1px solid #2f6fd0;border-radius:16px;padding:18px;background:#0a1626}
+.one .qtext{font-size:19px;line-height:2.1}
+.onenav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.onenav button{background:#1b3a66;border:1px solid #2f6fd0;color:#fff;border-radius:10px;padding:7px 16px;font-family:inherit;font-size:14px;cursor:pointer}
+.onenav .pos{color:#9fb0c7;font-size:13px}
+table.vt{width:100%;border-collapse:collapse;font-size:13px}
+table.vt th{cursor:pointer;user-select:none;white-space:nowrap}
+table.vt th:hover{color:#8fb6ff}
+table.vt td{border-bottom:1px solid #16273d;padding:6px 5px;vertical-align:top}
+table.vt .qv{max-width:520px}
+table.vt .qv .qtext{font-size:13px;line-height:1.7}
+.vsec{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;background:#0a1626}
+.vsec h3{margin:0 0 6px;font-size:17px}
+.vsec .def{font-size:14px;color:#cfdaea;margin-bottom:8px}
+.scrollx{overflow-x:auto}
+@media(max-width:760px){table.vt{font-size:12px}table.vt .qv{max-width:220px}.vsec{padding:10px}}
+
+.aitools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#0f2138;border:1px solid #2f6fd0;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:13.5px}
+.aitools .ncount{font-weight:800;color:#4d8dff}
+.aitools label.fbtn{cursor:pointer}
+.aiblock{border:1px solid #2b4a6f;border-radius:12px;padding:10px 12px;margin-top:10px;background:#0b1a2c}
+.aiblock .ailab{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:700;color:#8fb6ff}
+.aibody{margin-top:8px}
+.aigrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.aigrid label,.ail{display:block;font-size:12.5px;color:#9fb0c7}
+.aigrid select,.ail textarea{width:100%;background:#08111e;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:13px;margin-top:4px}
+.aimeta{font-size:11.5px;color:#7f93ad;margin-top:6px}
+@media(max-width:700px){.aigrid{grid-template-columns:1fr}}
+
+.thumb{width:132px;height:74px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block;flex:0 0 auto}
+.casehead{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.caselink{font-size:13px;background:#1b3a66;border:1px solid #2f6fd0;border-radius:8px;padding:4px 10px;text-decoration:none;color:#fff}
+#lb{position:fixed;inset:0;background:rgba(3,8,16,.94);display:none;align-items:center;justify-content:center;z-index:99;padding:16px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+@media(max-width:700px){.thumb{width:100%;height:auto;max-height:180px}}
+</style></head><body><div class="wrap"><header class="hero"><h1>TC-10 — إسناد الطلب لمهندس (FR-WM-08)</h1><div class="sub">MED CMMS · الكود <span class="mono">824a1c06</span> · مقابل BRD v0.3 وUser Stories v0.3 · فحص لايف 30 ديسمبر 2026</div><nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html">القرارات</a><a href="cases.html" aria-current=page>٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="gaps.html">الفجوات</a></nav></header><section><h2>TC-10 — إسناد الطلب لمهندس (FR-WM-08)</h2><div class="casehead"><div style="flex:1;min-width:260px"><div class="rhead"><span class="chip miss">فاشل</span><span class="chip na">شدة: عالي</span><span class="chip out">أوامر الشغل</span><a class="caselink" href="cases.html">كل الحالات</a></div><div class="refs">BRD: <b>FR-WM-08, FR-WM-14</b> · User Stories: <b>US-WM-08, US-WM-14</b><br>الأدوار: SUP, MGR</div></div></div><div class="qblock" style="border-right-color:#2ecc8f"><div class="qlab"><span>ببساطة: الحالة دي بتختبر إيه وليه مهمة</span></div><div class="qtext" style="font-size:15.5px">بيختبر إسناد الطلب لمهندس. مهم لأن الطلب من غير مهندس بيقف ومحدش بيمسكه. النتيجة «فاشل»: قائمة فئات الأعطال فاضية بسبب تعارض صلاحيات، فالإسناد مش ممكن أصلًا.</div></div><div class="qblock"><div class="qlab"><span>نص البند من الملف — <span class="mono">FR-WM-08</span></span><button class="fbtn" onclick="cp(this)">نسخ</button></div><div class="qtext" data-full="PU يقدم Maintenance Request لجهاز محدد. عند Assign يؤكد SUP حالة الجهاز ويحدد Problem Category والمهندس، فينشأ Corrective تلقائياً. الحالة المؤكدة تُحدّث في الأصل. لا مسار رفض (قرار Q-08، Q-09)">PU يقدم Maintenance Request لجهاز محدد. عند Assign يؤكد SUP حالة الجهاز ويحدد Problem Category والمهندس، فينشأ Corrective تلقائياً. الحالة المؤكدة تُحدّث في الأصل. لا مسار رفض (قرار Q-08، Q-09)</div><div class="qmeta">BRD v0.3 · القسم 10.7 إدارة أوامر الشغل (WM) · وسم الملف: معتمد</div></div><div class="qblock"><div class="qlab"><span>نص البند من الملف — <span class="mono">FR-WM-14</span></span><button class="fbtn" onclick="cp(this)">نسخ</button></div><div class="qtext" data-full="Problem Category إجبارية في Corrective ومخفية في Task. FA يضيفها ويعدلها ويوقفها لمنشأته، والموقوفة تبقى في الأوامر القديمة">Problem Category إجبارية في Corrective ومخفية في Task. FA يضيفها ويعدلها ويوقفها لمنشأته، والموقوفة تبقى في الأوامر القديمة</div><div class="qmeta">BRD v0.3 · القسم 10.7 إدارة أوامر الشغل (WM) · وسم الملف: معتمد</div></div><div class="qblock"><div class="qlab"><span>نص البند من الملف — <span class="mono">US-WM-08</span></span><button class="fbtn" onclick="cp(this)">نسخ</button></div><div class="qtext" data-full="**كـ** SUP أو FA **أريد** تغيير موقع تنفيذ الأمر **حتى** يصل المهندس للمكان الفعلي.
+&gt; Must · FR-WM-16 · `معتمد`
+
+- **AC-WM-08.1 Positive —** **When** أغير الفرع **Then** تتحدث قائمة الأقسام ثم المواقع التابعة له.
+- **AC-WM-08.2 Edge —** **When** أحفظ الموقع الجديد **Then** لا يتغير موقع الأصل في Asset Management.
+- **AC-WM-08.3 Negative —** **Given** أنا ENG **Then** لا يتاح التغيير.">**كـ** SUP أو FA **أريد** تغيير موقع تنفيذ الأمر **حتى** يصل المهندس للمكان الفعلي.
+&gt; Must · FR-WM-16 · `معتمد`
+
+- **AC-WM-08.1 Positive —** **When** أغير الفرع **Then** تتحدث قائمة الأقسام ثم المواقع التابعة له.
+- **AC-WM-08.2 Edge —** **When** أحفظ الموقع الجديد **Then** لا يتغير موقع الأصل في Asset Management.
+- **AC-WM-08.3 Negative —** **Given** أنا ENG **Then** لا يتاح التغيير.</div><div class="qmeta">User Stories v0.3 · القسم موقع الأمر</div></div><div class="qblock"><div class="qlab"><span>نص البند من الملف — <span class="mono">US-WM-14</span></span><button class="fbtn" onclick="cp(this)">نسخ</button></div><div class="qtext" data-full="**كـ** SUP أو FA **أريد** إلغاء أمر غير مطلوب بسبب **حتى** يبقى السجل واضحاً.
+&gt; Must · FR-WM-27 · `معتمد` · ✔ Q-27 (القطع المحجوزة)
+
+- **AC-WM-14.1 Positive —** **Given** أي حالة قبل Closed **When** ألغي بسبب **Then** يصبح Cancelled، ويُشعر المهندس المعين وSUP.
+- **AC-WM-14.2 Negative —** **When** ألغي دون سبب، أو كان الأمر Closed **Then** يُرفض.
+- **AC-WM-14.3 Negative —** **Given** أمر Cancelled **Then** لا يمكن إعادته.
+- **AC-WM-14.4 Negative —** **When** يحاول أي دور، حتى PSA، حذف أمر **Then** لا يتاح.
+- **AC-WM-14.5 Edge —** **Given** كمية محجوزة لم تُصرف **When** يُلغى الأمر **Then** تتحرر تلقائياً، والمصروف يحتاج مرتجعاً.">**كـ** SUP أو FA **أريد** إلغاء أمر غير مطلوب بسبب **حتى** يبقى السجل واضحاً.
+&gt; Must · FR-WM-27 · `معتمد` · ✔ Q-27 (القطع المحجوزة)
+
+- **AC-WM-14.1 Positive —** **Given** أي حالة قبل Closed **When** ألغي بسبب **Then** يصبح Cancelled، ويُشعر المهندس المعين وSUP.
+- **AC-WM-14.2 Negative —** **When** ألغي دون سبب، أو كان الأمر Closed **Then** يُرفض.
+- **AC-WM-14.3 Negative —** **Given** أمر Cancelled **Then** لا يمكن إعادته.
+- **AC-WM-14.4 Negative —** **When** يحاول أي دور، حتى PSA، حذف أمر **Then** لا يتاح.
+- **AC-WM-14.5 Edge —** **Given** كمية محجوزة لم تُصرف **When** يُلغى الأمر **Then** تتحرر تلقائياً، والمصروف يحتاج مرتجعاً.</div><div class="qmeta">User Stories v0.3 · القسم إلغاء الأمر</div></div><div class="lbl">الشروط المسبقة</div><div class="q">أمر شغل مفتوح وطابور المشرف.</div><div class="lbl">الخطوات</div><ol><li>افتح أمر الشغل واضغط Assign.</li><li>افتح قائمة فئات الأعطال.</li><li>اختر فئة وأكمل الإسناد لمهندس.</li></ol><div class="lbl">النتيجة المتوقعة</div><div class="q">قائمة فئات الأعطال فيها عناصر، والإسناد يكتمل ويظهر المهندس على الأمر.</div><div class="lbl">النتيجة الفعلية</div><div class="q">القائمة فاضية تمامًا: GET /problem-categories بيرجع total 0، وإنشاء فئة مرفوض لكل الأدوار — المسار بيطلب صلاحية workorders.edit والخدمة بتطلب دور FACILITY_ADMIN (problem-categories.service.ts:158) ومفيش دور بيجمع الاتنين.</div><div class="lbl">الدليل من الموقع اللايف (اضغط للتكبير)</div><img class="shot" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAsHCAoIBwsKCQoMDAsNEBsSEA8PECEYGRQbJyMpKScjJiUsMT81LC47LyUmNko3O0FDRkdGKjRNUkxEUj9FRkP/2wBDAQwMDBAOECASEiBDLSYtQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0P/wAARCAIuBEwDASIAAhEBAxEB/8QAGgABAAIDAQAAAAAAAAAAAAAAAAUGAQMEAv/EADUQAQACAgEDAwMDAgQFBQAAAAABAgMRBFOS0QUSIRMxQRRRYQYiMnGBkSMkUqHBFRYzNHL/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AuHD/AKi5NsXM5PI4c24vHx5bzbFjvWYml/bFd2+LTMRM7rOo18unnf1Fh9PzYsPL4+bHlvX3zSLVtNae72xPxPz8/iPn4lIfoMf6O/E/R/8AL393ux+6NT7p3P5/MzLPI4NeTkpky8a83p9rVy+2db3qdWjcb/E/AI/L6vyacf1fL+h/+hNop/xY1fVIt8/t9/8Ab+WzP61XiYcVuVx8tMmXD9StKzW3utuseyJ39590a/z/AIdf6DH9bPl/ST7uRX25f7/i8a18xvX2+N625snotb34ERhtGDg5Jy48czFp9+piJ902mdRufj/L9gbOf6tx+Fg5OTc5snG9v1MOOY98TaYiI+fj8tH/AK3W2TFix8TPfPkyZcU4otWPZbHG53MzrXzGp/l1eq8C3qfp+Xh5aZK48nt3MTWfiLRP7/xpnD6diwTinFwvbOKbzSfdEzE2/wAU7mfmZ/MyDl5Pq36S/qNsuHJNOHjxXilYru0W39p3+8fada1/Lxb1rLfPxceDhXtOXk5OPlrbJWJx2pWZnXzqft/t/Lqv6Rx75c+S/Cta/IiK5fdlmYvEfMRMe7Xw9ZfTMOWurcKf/mnPuL+2fqT97bid7Bt9ts/KtijLfHWuOLbprczMzH5if2KxbDy5wzlvkr9P37vrcTvX4iC+HPOT6mOMuK/t9szWaTuN7/O/3lnHhzVyTkyRly3mvt3aaRqN7/GgbA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkANZejbur5NZejbur5ADWXo27q+TWXo27q+QA1l6Nu6vk1l6Nu6vkHXsQHD48cv1D1vBnyxTk3yUrF8M+21cXsrNdfmPnf8b25f6i4/Px4MfC49uVk4/spMTTF9Scl/qxuLzqZiIr8/j8/PxoFpFVz5vWeZm9U49a8vHhvxc/0Z9sRauSLarFbeyI/uiZ/Nv33Es+pc/wBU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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/9k=" onclick="lb(this.src)" alt="إسناد الطلب لمهندس (FR-WM-08)"><div class="lbl">اللي لسه ناقص</div><div class="q">إصلاح بوابة الصلاحيات + بيانات ديمو لفئات الأعطال.</div><div class="lbl">بروميت الإصلاح الجاهز</div><div class="qblock"><div class="qlab"><span>بروميت الإصلاح</span><button class="fbtn" onclick="cp(this)">نسخ</button></div><div class="qtext" style="font-family:ui-monospace,monospace;direction:ltr;text-align:left;font-size:12.5px" data-full="في apps/api/src/work-orders/problem-categories.service.ts الدالة assertMaintainer بتشترط دور FACILITY_ADMIN، بينما apps/api/src/work-orders/problem-categories.controller.ts بتحمي المسار بصلاحية workorders.edit اللي FA مش عنده. النتيجة إن مفيش دور يقدر ينشئ أو يعدل فئة. الحل: استبدل assertMaintainer بفحص صلاحية workorders.edit (ctx.principal.permissions.has) بدل الدور، أو أضف صلاحية مخصصة problemCategories.manage وامنحها لـFACILITY_ADMIN، وشيل الشرط المزدوج. أضف بيانات ديمو (5 فئات أعطال) في db/src/seed.ts وأضف اختبارات: FA ينشئ فئة 201، المشرف ينشئ فئة 201، المهندس 403، وإسناد طلب بفئة موجودة بينجح.">في apps/api/src/work-orders/problem-categories.service.ts الدالة assertMaintainer بتشترط دور FACILITY_ADMIN، بينما apps/api/src/work-orders/problem-categories.controller.ts بتحمي المسار بصلاحية workorders.edit اللي FA مش عنده. النتيجة إن مفيش دور يقدر ينشئ أو يعدل فئة. الحل: استبدل assertMaintainer بفحص صلاحية workorders.edit (ctx.principal.permissions.has) بدل الدور، أو أضف صلاحية مخصصة problemCategories.manage وامنحها لـFACILITY_ADMIN، وشيل الشرط المزدوج. أضف بيانات ديمو (5 فئات أعطال) في db/src/seed.ts وأضف اختبارات: FA ينشئ فئة 201، المشرف ينشئ فئة 201، المهندس 403، وإسناد طلب بفئة موجودة بينجح.</div></div><div class="notehost" data-id="TC-10" data-always="1"></div><div class="onenav"><a class="caselink" href="case-TC-09.html">→ الحالة السابقة</a><a class="caselink" href="case-TC-11.html">الحالة التالية ←</a><a class="caselink" href="cases.html">كل الحالات</a></div></section><script>/* ---- AI notes layer (localStorage, no server) ---- */
+const NKEY='medcmms_ai_notes_v1';
+const AGENTS=['Claude','Antigravity','أخرى'];
+const STATES=['مفتوح','اترد عليه','متفق عليه','مش هنعمله'];
+function allNotes(){try{return JSON.parse(localStorage.getItem(NKEY)||'{}')}catch(e){return {}}}
+function saveAll(o){localStorage.setItem(NKEY,JSON.stringify(o));refreshCounts()}
+function getNote(id){return allNotes()[id]||null}
+function setNote(id,f,v){const o=allNotes();const n=o[id]||{agent:'Claude',state:'مفتوح',note:'',reply:'',updated:''};n[f]=v;n.updated=new Date().toISOString();o[id]=n;saveAll(o);paintState(id)}
+function delNote(id){const o=allNotes();delete o[id];saveAll(o);renderNotes()}
+function openCount(){const o=allNotes();return Object.values(o).filter(n=>(n.state||'مفتوح')==='مفتوح').length}
+function totalCount(){return Object.keys(allNotes()).length}
+function esc2(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function threadText(id){const n=getNote(id);if(!n)return '';return 'ملاحظة الذكاء الاصطناعي — الوكيل: '+(n.agent||'')+' · الحالة: '+(n.state||'مفتوح')+'\nالملاحظة: '+(n.note||'')+'\nالرد: '+(n.reply||'')}
+function noteHTML(id,always){
+ const n=getNote(id)||{agent:'Claude',state:'مفتوح',note:'',reply:''};
+ const has=!!getNote(id);
+ const open=(always||has);
+ const chipCls=(n.state==='مفتوح')?'part':(n.state==='اترد عليه'?'na':(n.state==='متفق عليه'?'done':'out'));
+ let h='<div class="aiblock" data-id="'+id+'"><div class="ailab"><span>ملاحظات الذكاء الاصطناعي</span>'
+  +'<span class="chip '+chipCls+'" id="st-'+id+'">'+esc2(n.state||'—')+'</span>'
+  +'<button class="fbtn" onclick="toggleNote(this)">'+(open?'اقفل':'أضف ملاحظة')+'</button>'
+  +(has?'<button class="fbtn" onclick="delNote(\''+id+'\');renderNotes()">امسح</button>':'')
+  +'<button class="fbtn" onclick="copyWithThread(this,\''+id+'\')">انسخ البروميت + الملاحظات</button></div>';
+ h+='<div class="aibody"'+(open?'':' hidden')+'>'
+  +'<div class="aigrid"><label>الوكيل<select onchange="setNote(\''+id+'\',\'agent\',this.value)">'
+  +AGENTS.map(a=>'<option'+(a===(n.agent||'Claude')?' selected':'')+'>'+a+'</option>').join('')+'</select></label>'
+  +'<label>الحالة<select onchange="setNote(\''+id+'\',\'state\',this.value)">'
+  +STATES.map(s=>'<option'+(s===(n.state||'مفتوح')?' selected':'')+'>'+s+'</option>').join('')+'</select></label></div>'
+  +'<label class="ail">ملاحظة الوكيل على الخطأ<textarea rows="2" oninput="setNote(\''+id+'\',\'note\',this.value)" placeholder="اكتب هنا ملاحظة Claude أو Antigravity على البند ده">'+esc2(n.note||'')+'</textarea></label>'
+  +'<label class="ail">ردّي<textarea rows="2" oninput="setNote(\''+id+'\',\'reply\',this.value)" placeholder="الرد على الملاحظة">'+esc2(n.reply||'')+'</textarea></label>'
+  +'<div class="aimeta" id="meta-'+id+'">'+(n.updated?'آخر تحديث: '+n.updated.replace('T',' ').slice(0,16):'')+'</div></div></div>';
+ return h;
+}
+function toggleNote(b){const body=b.closest('.aiblock').querySelector('.aibody');body.hidden=!body.hidden;b.textContent=body.hidden?'أضف ملاحظة':'اقفل'}
+function paintState(id){const n=getNote(id);const el=document.getElementById('st-'+id);if(el&&n){el.textContent=n.state||'—';el.className='chip '+((n.state==='مفتوح')?'part':(n.state==='اترد عليه'?'na':(n.state==='متفق عليه'?'done':'out')))}
+ const m=document.getElementById('meta-'+id);if(m&&n&&n.updated)m.textContent='آخر تحديث: '+n.updated.replace('T',' ').slice(0,16);refreshCounts()}
+function mountNotes(root){const nodes=(root||document).querySelectorAll('.notehost');nodes.forEach(h=>{const id=h.dataset.id;h.innerHTML=noteHTML(id,h.dataset.always==='1')})}
+function refreshCounts(){document.querySelectorAll('.ncount').forEach(e=>e.textContent=openCount()+' مفتوحة من '+totalCount())}
+function notesDump(){const o=allNotes();return JSON.stringify({exported_at:new Date().toISOString(),source:'MED CMMS QA dashboard',notes:o},null,1)}
+function notesTxt(){const o=allNotes();const ids=Object.keys(o).sort();if(!ids.length)return 'مفيش ملاحظات.';return ids.map(id=>'== '+id+' ==\n'+threadText(id)).join('\n\n')}
+function dl(name,text,type){const b=new Blob([text],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function exportJSON(){dl('medcmms-ai-notes.json',notesDump(),'application/json')}
+function exportTXT(){dl('medcmms-ai-notes.txt',notesTxt(),'text/plain')}
+function importJSON(text){let d;try{d=JSON.parse(text)}catch(e){alert('الملف مش JSON صالح');return 0}
+ const inc=d.notes||d;if(!inc||typeof inc!=='object'){alert('مفيش ملاحظات في الملف');return 0}
+ const o=allNotes();let n=0;Object.keys(inc).forEach(id=>{const v=inc[id];if(v&&typeof v==='object'){o[id]=Object.assign({agent:'Claude',state:'مفتوح',note:'',reply:''},v);n++}});saveAll(o);renderNotes();return n}
+function importFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const n=importJSON(String(r.result));alert('اتحمّلت '+n+' ملاحظة')};r.readAsText(f)}
+function copyWithThread(b,id){const base=(window.PROMPT_OF&&window.PROMPT_OF(id))||'';const t=threadText(id);const txt=base?base+(t?'\n\n'+t:''):t;navigator.clipboard.writeText(txt).then(()=>{b.textContent='اتنسخ ✓';setTimeout(()=>{b.textContent='انسخ البروميت + الملاحظات'},1600)})}
+function renderNotes(){if(window.__render)window.__render();mountNotes(document)}
+</script><script>mountNotes(document);refreshCounts();</script><footer style="color:#6f8299;font-size:12px;margin-top:24px;text-align:center">كل بند معروض بنصه الحرفي من الملف الأصلي، والقرار مبني على مراجعة الكود + الفحص اللايف.</footer></div></body></html>

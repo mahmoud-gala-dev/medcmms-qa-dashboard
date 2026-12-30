@@ -1,0 +1,176 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TC-03 — صلاحيات كل دور على كل موديول (RBAC)</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--bg:#07111f;--card:#0d1b2e;--ink:#e8eef7;--ink2:#9fb0c7;--line:#1c2c44;--accent:#4d8dff;--ok:#2ecc8f;--warn:#f0b429;--bad:#ff5f56}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Readex Pro",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 14px 64px}
+a{color:#8fb6ff}
+header.hero{background:linear-gradient(135deg,#0b2a55,#07111f 70%);border:1px solid var(--line);border-radius:20px;padding:22px}
+h1{margin:0 0 6px;font-size:26px;font-weight:800}
+.sub{color:var(--ink2);font-size:14px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+nav.tabs a{background:#0f2138;border:1px solid var(--line);border-radius:99px;padding:6px 14px;text-decoration:none;font-size:14px}
+nav.tabs a[aria-current]{background:#1b3a66;border-color:#2f6fd0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi .n{font-size:26px;font-weight:800;color:var(--accent)}
+.kpi .l{color:var(--ink2);font-size:12.5px}
+section{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{margin:0 0 10px;font-size:18px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 14px}
+.filters label{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.filters input,.filters select{width:100%;background:#0a1626;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font-family:inherit;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink2);font-size:12.5px;position:sticky;top:0;background:#0d1b2e;z-index:2}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.done{background:rgba(46,204,143,.15);color:var(--ok)}.part{background:rgba(240,180,41,.15);color:var(--warn)}.miss{background:rgba(255,95,86,.15);color:var(--bad)}.out{background:rgba(159,176,199,.15);color:var(--ink2)}.na{background:rgba(77,141,255,.15);color:var(--accent)}
+.mono{font-family:ui-monospace,monospace;color:#8fb6ff;font-size:12.5px}
+.q{color:#cfdaea}
+.qb{background:#08111e;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;white-space:pre-wrap;font-size:12.5px;color:#c9d7ea}
+.sec{color:#7f93ad;font-size:11.5px}
+details summary{cursor:pointer;color:#8fb6ff;font-size:12.5px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;background:#0a1626}
+.chead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.refs{font-size:12.5px;color:#7f93ad;margin-bottom:8px}
+.refs b{color:#a8bdd6}
+img.shot{width:100%;border-radius:12px;border:1px solid var(--line);margin:10px 0;display:block}
+pre{background:#08111e;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:12.5px;color:#c9d7ea;font-family:ui-monospace,monospace;direction:ltr;text-align:left}
+.lbl{font-size:12.5px;color:var(--ink2);margin-top:10px;font-weight:700}
+ol,ul{margin:6px 0;padding-inline-start:20px}
+.cnt{color:var(--ink2);font-size:13px;margin:4px 0 10px}
+.note{background:#0f2138;border:1px solid #2f6fd0;border-radius:12px;padding:10px 12px;font-size:13px;color:#cfdaea;margin-top:10px}
+
+.req{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:#0a1626}
+.rhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qblock{background:#08111e;border:1px solid #23405f;border-right:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin-top:10px}
+.qblock .qlab{font-size:12.5px;font-weight:800;color:#8fb6ff;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.qblock .qtext{font-size:15.5px;line-height:1.95;color:#e8eef7;white-space:pre-wrap}
+.qblock .qmeta{font-size:12px;color:#7f93ad;margin-top:6px}
+.fbtn{background:#122238;border:1px solid var(--line);color:#8fb6ff;border-radius:8px;padding:2px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+.fbtn:hover{background:#1b3a66}
+.grp{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;background:#0a1626}
+.grp h3{margin:0 0 8px;font-size:16.5px}
+.entry{border-top:1px solid var(--line);padding:12px 0}
+.entry:first-of-type{border-top:0}
+.tag{font-size:11.5px;color:#7f93ad}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px;align-items:center}
+.modes button{background:#0f2138;border:1px solid var(--line);color:#cfdaea;border-radius:99px;padding:6px 14px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.modes button.on{background:#1b3a66;border-color:#2f6fd0;color:#fff;font-weight:700}
+.modes .hint{font-size:12px;color:#7f93ad}
+.dlist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1626}
+.drow{display:grid;grid-template-columns:112px 92px 1fr 86px 58px;gap:8px;align-items:center;padding:5px 8px;border-bottom:1px solid #16273d;font-size:12.5px;cursor:pointer}
+.drow:hover{background:#10203a}
+.drow .dq{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfdaea}
+.drow .dmod{color:#9fb0c7;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .dprio{font-size:11.5px;color:#7f93ad;white-space:nowrap}
+.dblk{padding:10px 12px;background:#08111e;border-bottom:1px solid #16273d}
+@media(max-width:760px){.drow{grid-template-columns:96px 1fr 62px}.drow .dmod,.drow .dprio{display:none}}
+.grp2{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#0a1626;overflow:hidden}
+.grp2 summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#0f2138}
+.grp2 summary .c{font-size:12px;font-weight:600;color:#9fb0c7}
+.grp2 .gin{padding:10px 12px}
+.one{border:1px solid #2f6fd0;border-radius:16px;padding:18px;background:#0a1626}
+.one .qtext{font-size:19px;line-height:2.1}
+.onenav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.onenav button{background:#1b3a66;border:1px solid #2f6fd0;color:#fff;border-radius:10px;padding:7px 16px;font-family:inherit;font-size:14px;cursor:pointer}
+.onenav .pos{color:#9fb0c7;font-size:13px}
+table.vt{width:100%;border-collapse:collapse;font-size:13px}
+table.vt th{cursor:pointer;user-select:none;white-space:nowrap}
+table.vt th:hover{color:#8fb6ff}
+table.vt td{border-bottom:1px solid #16273d;padding:6px 5px;vertical-align:top}
+table.vt .qv{max-width:520px}
+table.vt .qv .qtext{font-size:13px;line-height:1.7}
+.vsec{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;background:#0a1626}
+.vsec h3{margin:0 0 6px;font-size:17px}
+.vsec .def{font-size:14px;color:#cfdaea;margin-bottom:8px}
+.scrollx{overflow-x:auto}
+@media(max-width:760px){table.vt{font-size:12px}table.vt .qv{max-width:220px}.vsec{padding:10px}}
+
+.aitools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#0f2138;border:1px solid #2f6fd0;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:13.5px}
+.aitools .ncount{font-weight:800;color:#4d8dff}
+.aitools label.fbtn{cursor:pointer}
+.aiblock{border:1px solid #2b4a6f;border-radius:12px;padding:10px 12px;margin-top:10px;background:#0b1a2c}
+.aiblock .ailab{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:700;color:#8fb6ff}
+.aibody{margin-top:8px}
+.aigrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.aigrid label,.ail{display:block;font-size:12.5px;color:#9fb0c7}
+.aigrid select,.ail textarea{width:100%;background:#08111e;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:13px;margin-top:4px}
+.aimeta{font-size:11.5px;color:#7f93ad;margin-top:6px}
+@media(max-width:700px){.aigrid{grid-template-columns:1fr}}
+
+.thumb{width:132px;height:74px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block;flex:0 0 auto}
+.casehead{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.caselink{font-size:13px;background:#1b3a66;border:1px solid #2f6fd0;border-radius:8px;padding:4px 10px;text-decoration:none;color:#fff}
+#lb{position:fixed;inset:0;background:rgba(3,8,16,.94);display:none;align-items:center;justify-content:center;z-index:99;padding:16px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+@media(max-width:700px){.thumb{width:100%;height:auto;max-height:180px}}
+</style></head><body><div class="wrap"><header class="hero"><h1>TC-03 — صلاحيات كل دور على كل موديول (RBAC)</h1><div class="sub">MED CMMS · الكود <span class="mono">824a1c06</span> · مقابل BRD v0.3 وUser Stories v0.3 · فحص لايف 30 ديسمبر 2026</div><nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html">القرارات</a><a href="cases.html" aria-current=page>٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="gaps.html">الفجوات</a></nav></header><section><h2>TC-03 — صلاحيات كل دور على كل موديول (RBAC)</h2><div class="casehead"><div style="flex:1;min-width:260px"><div class="rhead"><span class="chip done">ناجح</span><span class="chip na">شدة: عالي</span><span class="chip out">المستخدمون والصلاحيات</span><a class="caselink" href="cases.html">كل الحالات</a></div><div class="refs">BRD: <b>FR-UAM-005, FR-UAM-003</b> · User Stories: <b>US-UAM-02, US-UAM-03</b><br>الأدوار: FA, MGR, SUP, ENG, SK</div></div></div><div class="qblock" style="border-right-color:#2ecc8f"><div class="qlab"><span>ببساطة: الحالة دي بتختبر إيه وليه مهمة</span></div><div class="qtext" style="font-size:15.5px">بيختبر إن كل دور يشوف ويعمل اللي مسموح له بس. مهم لأنه أول حاجز أمان في النظام. النتيجة «ناجح»: 553 نداء على 7 أدوار من غير أي خطأ خادم، والمنع متوافق مع صلاحيات كل دور.</div></div><div class="qblock"><div class="qlab"><span>نص البند من الملف — <span class="mono">FR-UAM-005</span></span><button class="fbtn" onclick="cp(this)">نسخ</button></div><div class="qtext" data-full="صلاحيات لكل موديول وإجراء: View، Create، Edit، Delete، Approve، ومعها Activate Asset المعتمدة">صلاحيات لكل موديول وإجراء: View، Create، Edit، Delete، Approve، ومعها Activate Asset المعتمدة</div><div class="qmeta">BRD v0.3 · القسم 10.2 المستخدمون والأدوار والصلاحيات (UAM) · وسم الملف: معدّل</div></div><div class="qblock"><div class="qlab"><span>نص البند من الملف — <span class="mono">FR-UAM-003</span></span><button class="fbtn" onclick="cp(this)">نسخ</button></div><div class="qtext" data-full="FA يدير صلاحيات منشأته وإعداداتها فقط">FA يدير صلاحيات منشأته وإعداداتها فقط</div><div class="qmeta">BRD v0.3 · القسم 10.2 المستخدمون والأدوار والصلاحيات (UAM) · وسم الملف: SRS</div></div><div class="qblock"><div class="qlab"><span>نص البند من الملف — <span class="mono">US-UAM-02</span></span><button class="fbtn" onclick="cp(this)">نسخ</button></div><div class="qtext" data-full="**كـ** FA **أريد** تعريف أدوار بصلاحيات لكل موديول وإجراء **حتى** تناسب تنظيم المنشأة.
+&gt; Should · FR-UAM-004..005 · `معدّل`
+
+- **AC-UAM-02.1 Positive —** **Given** دور مخصص بصلاحية Activate Asset **When** يفتح صاحبه أصلاً Draft **Then** يظهر له زر التفعيل.
+- **AC-UAM-02.2 Negative —** **Given** دور مخصص **When** أحاول منحه إجراءً محصوراً بدور محدد، مثل إعادة فتح Closed أو Retire **Then** لا تتاح الصلاحية.
+- **AC-UAM-02.3 Edge —** **Given** مستخدم مسجل دخوله **When** أسحب منه صلاحية **Then** يُرفض الإجراء في طلبه التالي.">**كـ** FA **أريد** تعريف أدوار بصلاحيات لكل موديول وإجراء **حتى** تناسب تنظيم المنشأة.
+&gt; Should · FR-UAM-004..005 · `معدّل`
+
+- **AC-UAM-02.1 Positive —** **Given** دور مخصص بصلاحية Activate Asset **When** يفتح صاحبه أصلاً Draft **Then** يظهر له زر التفعيل.
+- **AC-UAM-02.2 Negative —** **Given** دور مخصص **When** أحاول منحه إجراءً محصوراً بدور محدد، مثل إعادة فتح Closed أو Retire **Then** لا تتاح الصلاحية.
+- **AC-UAM-02.3 Edge —** **Given** مستخدم مسجل دخوله **When** أسحب منه صلاحية **Then** يُرفض الإجراء في طلبه التالي.</div><div class="qmeta">User Stories v0.3 · القسم الأدوار والصلاحيات المخصصة</div></div><div class="qblock"><div class="qlab"><span>نص البند من الملف — <span class="mono">US-UAM-03</span></span><button class="fbtn" onclick="cp(this)">نسخ</button></div><div class="qtext" data-full="**كـ** FA **أريد** نقل المستخدم لفرع آخر **حتى** يتبع وصوله مكان عمله.
+&gt; Must · FR-UAM-007، FR-UAM-009 · `SRS`
+
+- **AC-UAM-03.1 Positive —** **When** أنقل مستخدماً **Then** يتغير نطاقه، ويُسجل الفرع القديم والجديد.
+- **AC-UAM-03.2 Negative —** **Given** مستخدم ليس FA **When** يحاول النقل **Then** يُرفض.
+- **AC-UAM-03.3 Edge —** **Given** سجلات سابقة للمستخدم **When** يُنقل **Then** تبقى منسوبة إليه دون تغيير.">**كـ** FA **أريد** نقل المستخدم لفرع آخر **حتى** يتبع وصوله مكان عمله.
+&gt; Must · FR-UAM-007، FR-UAM-009 · `SRS`
+
+- **AC-UAM-03.1 Positive —** **When** أنقل مستخدماً **Then** يتغير نطاقه، ويُسجل الفرع القديم والجديد.
+- **AC-UAM-03.2 Negative —** **Given** مستخدم ليس FA **When** يحاول النقل **Then** يُرفض.
+- **AC-UAM-03.3 Edge —** **Given** سجلات سابقة للمستخدم **When** يُنقل **Then** تبقى منسوبة إليه دون تغيير.</div><div class="qmeta">User Stories v0.3 · القسم نقل مستخدم بين الفروع</div></div><div class="lbl">الشروط المسبقة</div><div class="q">سبعة حسابات ديمو مسجلة الدخول، ومصفوفة الصلاحيات من /auth/me.</div><div class="lbl">الخطوات</div><ol><li>اسحب /auth/me لكل دور وسجّل عدد الصلاحيات.</li><li>نفّذ 79 نقطة API لكل دور (553 نداء).</li><li>قارن كل 403 بالصلاحيات المعلنة للدور.</li></ol><div class="lbl">النتيجة المتوقعة</div><div class="q">كل دور يوصل للمسموح له فقط، والباقي يرجع 403 بلا أخطاء خادم.</div><div class="lbl">النتيجة الفعلية</div><div class="q">553 نداء بلا أي خطأ 500. الصلاحيات: FA 54، مشرف 20، مدير 16، مهندس 16، مخزن 14. كل 403 متوافقة مع صلاحيات الدور.</div><div class="lbl">الدليل من الموقع اللايف (اضغط للتكبير)</div><img class="shot" src="data:image/jpeg;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//2Q==" onclick="lb(this.src)" alt="صلاحيات كل دور على كل موديول (RBAC)"><div class="lbl">اللي لسه ناقص</div><div class="q">مفيش تغطية لدور Platform Super Admin (مفيش حساب ديمو).</div><div class="lbl">بروميت الإصلاح الجاهز</div><div class="qblock"><div class="qlab"><span>بروميت الإصلاح</span><button class="fbtn" onclick="cp(this)">نسخ</button></div><div class="qtext" style="font-family:ui-monospace,monospace;direction:ltr;text-align:left;font-size:12.5px" data-full="أضف حساب PLATFORM_SUPER_ADMIN للديمو في db/src/seed.ts بنفس نمط باقي الحسابات، وأضفه لقائمة /auth/demo-accounts للبوابة الرئيسية، وأضف اختبار RBAC يغطي /platform/* بصلاحيات PSA.">أضف حساب PLATFORM_SUPER_ADMIN للديمو في db/src/seed.ts بنفس نمط باقي الحسابات، وأضفه لقائمة /auth/demo-accounts للبوابة الرئيسية، وأضف اختبار RBAC يغطي /platform/* بصلاحيات PSA.</div></div><div class="notehost" data-id="TC-03" data-always="1"></div><div class="onenav"><a class="caselink" href="case-TC-02.html">→ الحالة السابقة</a><a class="caselink" href="case-TC-04.html">الحالة التالية ←</a><a class="caselink" href="cases.html">كل الحالات</a></div></section><script>/* ---- AI notes layer (localStorage, no server) ---- */
+const NKEY='medcmms_ai_notes_v1';
+const AGENTS=['Claude','Antigravity','أخرى'];
+const STATES=['مفتوح','اترد عليه','متفق عليه','مش هنعمله'];
+function allNotes(){try{return JSON.parse(localStorage.getItem(NKEY)||'{}')}catch(e){return {}}}
+function saveAll(o){localStorage.setItem(NKEY,JSON.stringify(o));refreshCounts()}
+function getNote(id){return allNotes()[id]||null}
+function setNote(id,f,v){const o=allNotes();const n=o[id]||{agent:'Claude',state:'مفتوح',note:'',reply:'',updated:''};n[f]=v;n.updated=new Date().toISOString();o[id]=n;saveAll(o);paintState(id)}
+function delNote(id){const o=allNotes();delete o[id];saveAll(o);renderNotes()}
+function openCount(){const o=allNotes();return Object.values(o).filter(n=>(n.state||'مفتوح')==='مفتوح').length}
+function totalCount(){return Object.keys(allNotes()).length}
+function esc2(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function threadText(id){const n=getNote(id);if(!n)return '';return 'ملاحظة الذكاء الاصطناعي — الوكيل: '+(n.agent||'')+' · الحالة: '+(n.state||'مفتوح')+'\nالملاحظة: '+(n.note||'')+'\nالرد: '+(n.reply||'')}
+function noteHTML(id,always){
+ const n=getNote(id)||{agent:'Claude',state:'مفتوح',note:'',reply:''};
+ const has=!!getNote(id);
+ const open=(always||has);
+ const chipCls=(n.state==='مفتوح')?'part':(n.state==='اترد عليه'?'na':(n.state==='متفق عليه'?'done':'out'));
+ let h='<div class="aiblock" data-id="'+id+'"><div class="ailab"><span>ملاحظات الذكاء الاصطناعي</span>'
+  +'<span class="chip '+chipCls+'" id="st-'+id+'">'+esc2(n.state||'—')+'</span>'
+  +'<button class="fbtn" onclick="toggleNote(this)">'+(open?'اقفل':'أضف ملاحظة')+'</button>'
+  +(has?'<button class="fbtn" onclick="delNote(\''+id+'\');renderNotes()">امسح</button>':'')
+  +'<button class="fbtn" onclick="copyWithThread(this,\''+id+'\')">انسخ البروميت + الملاحظات</button></div>';
+ h+='<div class="aibody"'+(open?'':' hidden')+'>'
+  +'<div class="aigrid"><label>الوكيل<select onchange="setNote(\''+id+'\',\'agent\',this.value)">'
+  +AGENTS.map(a=>'<option'+(a===(n.agent||'Claude')?' selected':'')+'>'+a+'</option>').join('')+'</select></label>'
+  +'<label>الحالة<select onchange="setNote(\''+id+'\',\'state\',this.value)">'
+  +STATES.map(s=>'<option'+(s===(n.state||'مفتوح')?' selected':'')+'>'+s+'</option>').join('')+'</select></label></div>'
+  +'<label class="ail">ملاحظة الوكيل على الخطأ<textarea rows="2" oninput="setNote(\''+id+'\',\'note\',this.value)" placeholder="اكتب هنا ملاحظة Claude أو Antigravity على البند ده">'+esc2(n.note||'')+'</textarea></label>'
+  +'<label class="ail">ردّي<textarea rows="2" oninput="setNote(\''+id+'\',\'reply\',this.value)" placeholder="الرد على الملاحظة">'+esc2(n.reply||'')+'</textarea></label>'
+  +'<div class="aimeta" id="meta-'+id+'">'+(n.updated?'آخر تحديث: '+n.updated.replace('T',' ').slice(0,16):'')+'</div></div></div>';
+ return h;
+}
+function toggleNote(b){const body=b.closest('.aiblock').querySelector('.aibody');body.hidden=!body.hidden;b.textContent=body.hidden?'أضف ملاحظة':'اقفل'}
+function paintState(id){const n=getNote(id);const el=document.getElementById('st-'+id);if(el&&n){el.textContent=n.state||'—';el.className='chip '+((n.state==='مفتوح')?'part':(n.state==='اترد عليه'?'na':(n.state==='متفق عليه'?'done':'out')))}
+ const m=document.getElementById('meta-'+id);if(m&&n&&n.updated)m.textContent='آخر تحديث: '+n.updated.replace('T',' ').slice(0,16);refreshCounts()}
+function mountNotes(root){const nodes=(root||document).querySelectorAll('.notehost');nodes.forEach(h=>{const id=h.dataset.id;h.innerHTML=noteHTML(id,h.dataset.always==='1')})}
+function refreshCounts(){document.querySelectorAll('.ncount').forEach(e=>e.textContent=openCount()+' مفتوحة من '+totalCount())}
+function notesDump(){const o=allNotes();return JSON.stringify({exported_at:new Date().toISOString(),source:'MED CMMS QA dashboard',notes:o},null,1)}
+function notesTxt(){const o=allNotes();const ids=Object.keys(o).sort();if(!ids.length)return 'مفيش ملاحظات.';return ids.map(id=>'== '+id+' ==\n'+threadText(id)).join('\n\n')}
+function dl(name,text,type){const b=new Blob([text],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function exportJSON(){dl('medcmms-ai-notes.json',notesDump(),'application/json')}
+function exportTXT(){dl('medcmms-ai-notes.txt',notesTxt(),'text/plain')}
+function importJSON(text){let d;try{d=JSON.parse(text)}catch(e){alert('الملف مش JSON صالح');return 0}
+ const inc=d.notes||d;if(!inc||typeof inc!=='object'){alert('مفيش ملاحظات في الملف');return 0}
+ const o=allNotes();let n=0;Object.keys(inc).forEach(id=>{const v=inc[id];if(v&&typeof v==='object'){o[id]=Object.assign({agent:'Claude',state:'مفتوح',note:'',reply:''},v);n++}});saveAll(o);renderNotes();return n}
+function importFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const n=importJSON(String(r.result));alert('اتحمّلت '+n+' ملاحظة')};r.readAsText(f)}
+function copyWithThread(b,id){const base=(window.PROMPT_OF&&window.PROMPT_OF(id))||'';const t=threadText(id);const txt=base?base+(t?'\n\n'+t:''):t;navigator.clipboard.writeText(txt).then(()=>{b.textContent='اتنسخ ✓';setTimeout(()=>{b.textContent='انسخ البروميت + الملاحظات'},1600)})}
+function renderNotes(){if(window.__render)window.__render();mountNotes(document)}
+</script><script>mountNotes(document);refreshCounts();</script><footer style="color:#6f8299;font-size:12px;margin-top:24px;text-align:center">كل بند معروض بنصه الحرفي من الملف الأصلي، والقرار مبني على مراجعة الكود + الفحص اللايف.</footer></div></body></html>
