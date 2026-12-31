@@ -40,7 +40,18 @@ pre{background:#08111e;border:1px solid var(--line);border-radius:12px;padding:1
 .bnote{color:#7f93ad;font-size:12px;margin:0 0 6px}
 footer{color:#6f8299;font-size:12.5px;margin-top:24px;text-align:center}
 @media(max-width:640px){h1{font-size:22px}.bname{min-width:100px;font-size:13px}table{font-size:12.5px}}
-</style></head><body><div class="wrap">
+</style><!-- pwa:start -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#141014">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QA">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<!-- pwa:end -->
+</head><body><div class="wrap">
 <header class="hero"><h1>MED CMMS — مراجعة QA تفصيلية</h1><div class="sub">الكود <span class="mono">824a1c06</span> · 29 ديسمبر 2026 · الموقع اللايف 30 ديسمبر 2026 · مقابل BRD v0.3 وUser Stories v0.3</div>
 <nav class="tabs"><a href="index.html">الخلاصة</a><a href="requirements.html">الملفات: تم وإيه فاضل</a><a href="verdicts.html">القرارات</a><a href="cases.html">٢٤ حالة اختبار</a><a href="fix-prompts.html">بروميت الإصلاح</a><a href="gaps.html">الفجوات</a></nav></header>
 <section style="border-color:#2f6fd0"><h2>ملفات التحميل</h2>
@@ -97,4 +108,24 @@ footer{color:#6f8299;font-size:12.5px;margin-top:24px;text-align:center}
 <div class="brow"><span class="bname">بوابة مقدّم الطلب</span><span class="btrack"><span class="bfill" style="width:52%"></span></span><span class="bval">52%</span></div><div class="bnote">4 متطلب · 0 منفّذ · 1 مرجّح · 3 جزئي · 0 مفقود</div>
 <div class="brow"><span class="bname">المشتريات</span><span class="btrack"><span class="bfill" style="width:40%"></span></span><span class="bval">40%</span></div><div class="bnote">3 متطلب · 0 منفّذ · 2 مرجّح · 0 جزئي · 1 مفقود</div></section>
 <footer>الاختبار على بيانات الديمو فقط ومن غير أي تغيير في إعدادات النظام. الصور من الموقع اللايف أثناء الاختبار.</footer>
-</div><script src="copy.js"></script></body></html>
+</div><script src="copy.js"></script><!-- pwa-body:start -->
+<style>#pwa-install{position:fixed;inset-inline:auto;bottom:18px;left:50%;transform:translate(-50%,140%) ;z-index:2147483000;
+display:flex;align-items:center;gap:10px;background:#101826;color:#fff;border:1px solid rgba(255,255,255,.14);
+border-radius:999px;padding:10px 16px;font:600 14px/1.2 system-ui,"Segoe UI",Tahoma,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45);
+transition:transform .35s ease;direction:rtl}#pwa-install.show{transform:translate(-50%,0)}
+#pwa-install button{background:#141014;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+#pwa-install .x{background:transparent;color:#93a3b8;padding:4px 6px;font-size:16px}</style>
+<div id="pwa-install" role="dialog" aria-label="تثبيت التطبيق"><span>ثبّت QA على جهازك</span>
+<button type="button" id="pwa-install-go">تثبيت</button><button type="button" class="x" id="pwa-install-x" aria-label="إغلاق">×</button></div>
+<script>
+(function(){
+  var bar=document.getElementById('pwa-install'),go=document.getElementById('pwa-install-go'),x=document.getElementById('pwa-install-x'),ev=null;
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(bar)bar.classList.add('show');});
+  if(go)go.addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;if(bar)bar.classList.remove('show');});});
+  if(x)x.addEventListener('click',function(){if(bar)bar.classList.remove('show');});
+  window.addEventListener('appinstalled',function(){if(bar)bar.classList.remove('show');ev=null;});
+})();
+</script>
+<!-- pwa-body:end -->
+</body></html>
